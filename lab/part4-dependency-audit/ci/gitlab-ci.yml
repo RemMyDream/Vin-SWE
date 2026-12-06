@@ -1,0 +1,16 @@
+# Copy to .gitlab-ci.yml (or merge the job into it). The job fails when pip-audit finds a
+# known vulnerability; `when: always` keeps the JSON report as an artifact either way.
+stages: [test]
+
+dependency-scan:
+  stage: test
+  image: python:3.12-slim
+  before_script:
+    - pip install pip-audit
+  script:
+    - pip-audit -r requirements.txt -f json -o pip-audit-results.json
+  artifacts:
+    when: always
+    paths:
+      - pip-audit-results.json
+    expire_in: 7 days

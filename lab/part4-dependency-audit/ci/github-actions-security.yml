@@ -1,0 +1,27 @@
+# Copy to .github/workflows/security.yml (or append the job to an existing security workflow).
+# Fails the pull request when pip-audit finds a known vulnerability; the JSON report is
+# uploaded either way so reviewers can see what failed.
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  dependency-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pip-audit
+        run: pip install pip-audit
+      - name: Scan dependencies
+        run: pip-audit -r requirements.txt -f json -o pip-audit-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()          # still upload the report when the scan step fails
+        with:
+          name: pip-audit-results
+          path: pip-audit-results.json

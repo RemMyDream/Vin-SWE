@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="COMP5320 Chapter 9: tài liệu nhập môn Security, nguồn đọc và kế hoạch 3 tuần cho nhóm 4 người chuẩn bị Lecture và Tutorial Lab.">
+  <title>COMP5320 · Chapter 9 — Study & Teaching Plan</title>
+  <style>
+    :root {
+      --background:#f4f7fb; --paper:#fff; --ink:#16243b; --ink-light:#30455f; --muted:#64748b;
+      --border:#dfe6f0; --soft:#f7f9fc; --navy:#182846; --navy2:#273c61;
+      --lecture:#7153c6; --lecture-light:#f1edfc; --lab:#087e83; --lab-light:#e7f7f5;
+      --risk:#bc3e46; --risk-bg:#fff1f1; --priority:#a96c15; --priority-bg:#fff5e5;
+      --routine:#3c6fa3; --routine-bg:#eff6fc; --later:#64748b; --later-bg:#f1f4f7;
+      --green:#237a58; --green-bg:#e9f6ed;
+      --shadow:0 8px 28px rgba(24,44,71,.045);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:22px; }
+    body { margin:0; font:15px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--background); }
+    a { color:#2b5d9a; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #88adff; outline-offset:3px; }
+    .layout { display:grid; grid-template-columns:256px minmax(0,1fr); max-width:1550px; margin:auto; min-height:100vh; }
+    .sidebar { background:#fff; border-right:1px solid var(--border); padding:28px 17px 26px; position:sticky; top:0; height:100vh; overflow-y:auto; display:flex; flex-direction:column; gap:20px; }
+    .identity { padding:4px 13px 13px; border-bottom:1px solid var(--border); }
+    .identity .eyebrow { font-size:11px; font-weight:800; letter-spacing:.12em; color:#6681a3; }
+    .identity strong { display:block; font-size:19px; line-height:1.3; margin:6px 0; }
+    .identity small { color:var(--muted); font-weight:500; }
+    .sidebar-label { font-size:10px; color:#98a5b4; font-weight:800; letter-spacing:.14em; text-transform:uppercase; padding:0 13px; }
+    .nav { display:flex; flex-direction:column; gap:4px; }
+    .nav a { font-size:13px; font-weight:600; border-radius:9px; padding:9px 11px; color:#586a81; transition:background .15s; }
+    .nav a:hover,.nav a.active { background:#edf4fb; color:#24598b; text-decoration:none; }
+    .nav a:nth-child(5) { color:#6656ae; }
+    .nav a:nth-child(6) { color:#18777c; }
+    .side-bottom { margin-top:auto; padding:13px; background:#f5f8fc; border:1px solid #e8eef5; border-radius:12px; }
+    .progress-top { display:flex; justify-content:space-between; gap:6px; align-items:center; font-size:12px; font-weight:700; }
+    .progress-track { height:8px; border-radius:99px; background:#e3eaf4; margin:9px 0 8px; overflow:hidden; }
+    .progress-fill { background:linear-gradient(90deg,#178e8c,#4776be); width:0; height:100%; border-radius:99px; transition:width .2s; }
+    .side-bottom p { font-size:11px; line-height:1.5; color:var(--muted); margin:0; }
+    .main { padding:27px 38px 80px; min-width:0; }
+    .content { max-width:1100px; margin:auto; }
+    .hero { color:#fff; background:linear-gradient(116deg,#1a2b4b 2%,#293d64 75%,#284e66); padding:40px 45px; border-radius:20px; position:relative; overflow:hidden; }
+    .hero:after { content:""; position:absolute; right:-90px; top:-170px; width:420px; height:420px; border:1px solid rgba(255,255,255,.13); border-radius:50%; box-shadow:0 0 0 72px rgba(255,255,255,.025),0 0 0 154px rgba(255,255,255,.025); pointer-events:none; }
+    .hero .kicker { letter-spacing:.19em; font-size:11px; text-transform:uppercase; color:#a9d5e0; font-weight:800; }
+    .hero h1 { font-size:clamp(26px,3.5vw,40px); line-height:1.17; letter-spacing:-.035em; margin:11px 0 14px; max-width:690px; }
+    .hero p { max-width:750px; color:#d3deeb; margin:0; font-size:14px; line-height:1.7; }
+    .metrics { display:flex; flex-wrap:wrap; gap:8px; margin-top:27px; }
+    .metric { border:1px solid rgba(255,255,255,.23); background:rgba(255,255,255,.065); border-radius:8px; padding:9px 14px; min-width:115px; }
+    .metric strong { font-size:20px; color:#fff; display:block; line-height:1.1; }
+    .metric small { color:#cbd8e8; font-size:11px; font-weight:600; }
+    .hero-actions { margin-top:20px; display:flex; gap:10px; flex-wrap:wrap; }
+    button { font:inherit; cursor:pointer; }
+    .button { background:#fff; color:#1f3b5d; font-size:12px; font-weight:800; border:1px solid #fff; border-radius:8px; padding:9px 14px; }
+    .button.secondary { background:transparent; color:#fff; border-color:#6d829f; }
+    .button:hover { filter:brightness(.97); }
+    .subtle-strip { margin:17px 0 25px; display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:12px; }
+    .legend { display:flex; gap:8px; flex-wrap:wrap; }
+    .tag { display:inline-flex; gap:6px; align-items:center; white-space:nowrap; padding:4px 9px; font-size:10px; letter-spacing:.02em; border-radius:5px; font-weight:850; line-height:1.6; border:1px solid transparent; }
+    .tag.critical { color:var(--risk); background:var(--risk-bg); border-color:#f0c8cb; }
+    .tag.important { color:var(--priority); background:var(--priority-bg); border-color:#efd8a9; }
+    .tag.routine { color:var(--routine); background:var(--routine-bg); border-color:#ccdef1; }
+    .tag.optional { color:var(--later); background:var(--later-bg); border-color:#dce3eb; }
+    .tag.lec { color:var(--lecture); background:var(--lecture-light); }
+    .tag.lab { color:var(--lab); background:var(--lab-light); }
+    .strip-note { color:var(--muted); font-size:12px; }
+    .section { margin:0 0 24px; padding:31px 35px 32px; border:1px solid var(--border); background:var(--paper); border-radius:17px; box-shadow:var(--shadow); }
+    .section-head { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; margin-bottom:22px; }
+    .section-num { font-size:12px; font-weight:900; letter-spacing:.04em; color:#5e82a6; background:#edf4fa; padding:5px 10px; border-radius:7px; flex-shrink:0; }
+    h2 { font-size:24px; letter-spacing:-.025em; line-height:1.25; margin:2px 0 7px; }
+    .section-intro { color:var(--muted); font-size:13px; max-width:790px; margin:0; }
+    h3 { margin:24px 0 12px; font-size:16px; letter-spacing:-.01em; line-height:1.4; }
+    h4 { font-size:13px; font-weight:800; margin:0 0 7px; }
+    p { margin:7px 0 12px; }
+    .muted { color:var(--muted); }
+    .small { font-size:12px; }
+    .micro { font-size:11px; }
+    .strong { font-weight:800; }
+    .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .card { border:1px solid var(--border); padding:16px 17px; border-radius:11px; background:#fff; min-width:0; }
+    .card p:last-child { margin-bottom:0; }
+    .card.lecture { border-top:3px solid var(--lecture); }
+    .card.lab { border-top:3px solid var(--lab); }
+    .card.note { background:#f7faff; }
+    .card b { color:var(--ink); }
+    .callout { padding:14px 17px; border:1px solid #cadef2; background:#f3f8ff; border-radius:10px; font-size:13px; line-height:1.7; margin-top:14px; }
+    .callout.warning { background:#fff7e9; border-color:#ead4a9; }
+    .callout.urgent { background:var(--risk-bg); border-color:#edc5c8; }
+    .callout.safe { background:#eef8f2; border-color:#b9dec9; }
+    .refs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+    .ref-card { border:1px solid var(--border); border-radius:10px; padding:15px 16px; background:#fff; min-width:0; }
+    .ref-card a { color:#275c94; font-weight:800; font-size:13px; overflow-wrap:anywhere; }
+    .ref-card p { color:var(--muted); font-size:12px; margin:5px 0 0; }
+    .ref-card .reading { display:inline-block; margin-bottom:7px; text-transform:uppercase; letter-spacing:.10em; font-size:10px; color:#9a6b21; font-weight:800; }
+    .ref-card.primary { background:#f6f9ff; border-color:#cbdaec; }
+    .ref-card.primary .reading { color:#2e70aa; }
+    .table-scroller { width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:10px; margin-top:12px; }
+    table { width:100%; border-collapse:collapse; text-align:left; font-size:12.5px; }
+    th { background:#f2f6fb; color:#45617f; font-size:11px; font-weight:800; }
+    th,td { padding:11px 12px; vertical-align:top; border-bottom:1px solid var(--border); }
+    tbody tr:last-child td { border-bottom:0; }
+    td:first-child { font-weight:700; }
+    .foundations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .foundation { background:#fcfdff; border:1px solid var(--border); border-radius:11px; padding:16px 17px; }
+    .foundation .fname { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; margin-bottom:4px; }
+    .foundation .fnum { display:inline-flex; justify-content:center; align-items:center; flex:0 0 32px; width:32px; height:26px; background:#e8eff8; border-radius:6px; color:#47688d; font-size:11px; }
+    .foundation p { font-size:12px; color:#56687d; margin:6px 0; }
+    .foundation .example { color:#384d64; font-size:12px; border-top:1px dashed #dbe3ed; padding-top:9px; margin-top:10px; }
+    .scope { display:flex; gap:12px; align-items:stretch; flex-wrap:wrap; margin:10px 0; }
+    .scope > div { flex:1; min-width:190px; padding:15px 17px; border:1px solid var(--border); border-radius:11px; }
+    .scope strong { display:block; font-size:13px; margin-bottom:4px; }
+    .scope p { font-size:12px; color:var(--muted); margin:0; }
+    .scope .purple { background:#f6f3ff; border-color:#dfd4fb; }
+    .scope .teal { background:#f0fbf9; border-color:#bfe6e3; }
+    .member { padding:16px; border-radius:12px; border:1px solid var(--border); border-left:4px solid #6d80a7; background:#fff; }
+    .member.m1 { border-left-color:#3775b1; }
+    .member.m2 { border-left-color:#8762b8; }
+    .member.m3 { border-left-color:#0f888b; }
+    .member.m4 { border-left-color:#c18035; }
+    .member .id { display:inline-block; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.1em; margin-bottom:5px; color:#667895; }
+    .member strong { display:block; font-size:14px; }
+    .member p { color:#607086; font-size:12px; margin:6px 0; }
+    .member .output { font-size:11px; padding-top:9px; border-top:1px solid #e4ebf3; color:#384c65; }
+    .week { background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; margin:17px 0 20px; }
+    .week-head { display:flex; justify-content:space-between; gap:10px; padding:14px 17px; align-items:center; background:#f5f6fc; border-bottom:1px solid var(--border); }
+    .week-head.lab-tone { background:#ecf8f6; }
+    .week-head strong { display:block; font-size:14px; }
+    .week-head small { color:var(--muted); display:block; font-size:11px; }
+    .tasks { padding:1px 15px; }
+    .task { display:flex; gap:12px; align-items:flex-start; padding:13px 1px; border-bottom:1px dashed #e2e8f1; }
+    .task:last-child { border-bottom:0; }
+    .task input { margin:5px 0 0 0; width:16px; height:16px; accent-color:#25847e; flex-shrink:0; cursor:pointer; }
+    .task-content { flex:1; min-width:0; }
+    .task-title { display:flex; align-items:center; gap:8px; flex-wrap:wrap; line-height:1.5; }
+    .task-title b { font-size:13px; }
+    .task-meta { color:#8492a4; font-size:11px; font-weight:700; }
+    .task-content p { font-size:12px; color:var(--ink-light); margin:4px 0; }
+    .task-content .artifact { font-size:11px; color:#687b91; }
+    .task.checked .task-title b { text-decoration:line-through; color:#94a3b8; }
+    .week-foot { padding:11px 17px; background:#f9fbfe; border-top:1px solid var(--border); font-size:12px; }
+    .week-foot.lab-tone { background:#f4fcfa; }
+    .agenda { display:grid; grid-template-columns:92px minmax(0,1fr) 76px; border:1px solid var(--border); overflow:hidden; border-radius:10px; font-size:12px; }
+    .agenda .r { display:contents; }
+    .agenda .cell { padding:11px 12px; border-bottom:1px solid var(--border); }
+    .agenda .r:last-child .cell { border-bottom:0; }
+    .agenda .time { font-weight:800; background:#f8f9fd; color:#556987; }
+    .agenda .person { text-align:right; font-weight:800; color:#62748b; font-size:11px; }
+    .agenda .item { font-weight:700; }
+    .agenda .item span { color:#7c899c; font-weight:500; display:block; font-size:11px; }
+    .artifact-list { list-style:none; padding:0; margin:10px 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .artifact-list li { border:1px solid var(--border); background:#f9fbfe; padding:10px 13px; border-radius:8px; font-size:12px; }
+    .artifact-list strong { display:block; font-size:12px; }
+    .artifact-list span { color:#65778d; }
+    .repo { color:#dce8f5; background:#1a2b44; padding:15px 18px; border-radius:10px; font:11.5px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre; overflow:auto; }
+    .checklist { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+    .check-item { border:1px solid #dfebea; background:#f8fcfb; border-radius:9px; padding:12px; display:flex; align-items:flex-start; gap:10px; }
+    .check-item input { flex-shrink:0; margin-top:3px; accent-color:var(--green); width:16px; height:16px; }
+    .check-item span { font-size:12px; }
+    .foot { padding:24px 2px; color:#8190a2; font-size:11px; }
+    @media(max-width:1070px) { .layout { grid-template-columns:215px minmax(0,1fr); } .sidebar { padding-left:9px; padding-right:9px; } .main { padding:20px; } .section { padding:25px; } }
+    @media(max-width:780px) { .layout { display:block; } .sidebar { position:relative; height:auto; overflow:visible; padding:15px; gap:10px; } .identity { padding:0 4px 10px; } .sidebar-label,.side-bottom { display:none; } .nav { flex-direction:row; flex-wrap:nowrap; overflow:auto; padding-bottom:2px; } .nav a { white-space:nowrap; font-size:11px; padding:7px 10px; } .main { padding:13px; } .hero { padding:27px 24px; border-radius:14px; } .section { padding:21px 18px; } .grid2,.grid3,.refs,.foundations,.checklist { grid-template-columns:1fr; } .section-head { display:block; } .section-head .section-num { display:inline-block; margin-bottom:9px; } .hero h1 { font-size:27px; } }
+    @media print { @page { size:A4; margin:13mm; } html { scroll-behavior:auto; } body { background:#fff; font-size:10.2px; color:#111; } .layout { display:block; } .sidebar,.hero-actions,.subtle-strip .legend,.side-bottom { display:none!important; } .main { padding:0; } .hero { color:#12243a; background:#fff; border:1px solid #ccd8e5; border-radius:0; padding:15px 18px; } .hero h1 { color:#15253a; font-size:25px; } .hero p,.hero .kicker,.metric small,.metric strong { color:#31465d; } .metrics { margin-top:10px; } .metric { border-color:#cad8e6; } .section { border:none; border-bottom:1px solid #cdd7e3; border-radius:0; box-shadow:none; padding:16px 0; break-inside:auto; } .card,.week,.member,.ref-card,.foundation,.callout { break-inside:avoid; box-shadow:none; } .task { break-inside:avoid; padding:7px 1px; } .week-head { break-after:avoid; } h2 { font-size:18px; } h3 { font-size:14px; break-after:avoid; } .ref-card a { color:#194d83; } .content { max-width:none; } .repo { background:#f3f5f7; color:#213148; border:1px solid #ccd7e3; } .foot { display:none; } }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" aria-label="Mục lục">
+    <div class="identity">
+      <div class="eyebrow">VINUNIVERSITY · COMP5320</div>
+      <strong>Chapter 9<br>Security of Agentic AI</strong>
+      <small>Study & Teaching Plan · 3 weeks</small>
+    </div>
+    <div class="sidebar-label">Nội dung</div>
+    <nav class="nav">
+      <a href="#intro">1. Intro / Tổng quan</a>
+      <a href="#references">2. References</a>
+      <a href="#foundations">3. Security Foundations</a>
+      <a href="#assignments">4. Phân công nhóm</a>
+      <a href="#lecture">5. Lecture · 3 tuần</a>
+      <a href="#lab">6. Lab · 3 tuần</a>
+      <a href="#delivery">7. Deadline & Checklist</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="progress-top"><span>Tiến độ checklist</span><span id="progressText">0 / 0</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <p>Tick những việc đã hoàn thành. Tiến độ được lưu trong trình duyệt trên thiết bị này.</p>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="content">
+      <header class="hero">
+        <div class="kicker">COMP5320 · Advanced Software Engineering</div>
+        <h1>Chapter 9<br>Security of Agentic AI Tools</h1>
+        <p>Hướng dẫn học nền tảng Security, phân công nhóm 4 người và lộ trình 3 tuần để chuẩn bị <b>Lecture</b> & <b>Tutorial Lab</b>. Tập trung vào công việc giảng dạy và thực hành; <b>không bao gồm Agentic Team Project</b>.</p>
+        <div class="metrics">
+          <div class="metric"><strong>4</strong><small>thành viên</small></div>
+          <div class="metric"><strong>3</strong><small>tuần chuẩn bị</small></div>
+          <div class="metric"><strong>75′</strong><small>team lecture</small></div>
+          <div class="metric"><strong>110′</strong><small>tutorial lab</small></div>
+          <div class="metric"><strong>T−7</strong><small>draft bắt buộc</small></div>
+        </div>
+        <div class="hero-actions">
+          <button class="button" id="printButton" type="button">In / Xuất PDF</button>
+          <button class="button secondary" id="resetButton" type="button">Đặt lại checklist</button>
+        </div>
+      </header>
+      <div class="subtle-strip">
+        <div class="legend" aria-label="Mức ưu tiên"><span class="tag critical">BẮT BUỘC · DEADLINE</span><span class="tag important">ƯU TIÊN CAO</span><span class="tag routine">THEO KẾ HOẠCH</span><span class="tag optional">CÓ THỂ BỔ SUNG</span></div>
+        <span class="strip-note">T = ngày nhóm dạy · D1–D21 = 21 ngày chuẩn bị giả định</span>
+      </div>
+
+      <section class="section" id="intro">
+        <div class="section-head"><div><span class="section-num">01</span><h2>1. Intro — Chapter 9 học gì?</h2><p class="section-intro">Một góc nhìn dễ hiểu trước khi đọc textbook: vì sao AI Coding Agent tạo ra những rủi ro đặc thù so với phần mềm thông thường?</p></div></div>
+        <h3>1.1. Vấn đề mà chương này giải quyết</h3>
+        <p>AI Agent không chỉ trả lời câu hỏi: nó có thể <b>đọc file, chạy lệnh, truy cập GitHub, sử dụng API, gọi MCP tools và sửa code</b>. Khi agent đọc dữ liệu không đáng tin hoặc có quyền quá lớn, một chỉ dẫn sai có thể biến thành hành động nguy hiểm.</p>
+        <div class="scope">
+          <div class="purple"><strong>Hướng A · Security OF the Agent</strong><p>Ngăn agent bị thao túng, lạm dụng quyền hoặc làm những việc nằm ngoài nhiệm vụ: prompt injection, confused deputy, malicious MCP, quá nhiều quyền truy cập.</p></div>
+          <div class="teal"><strong>Hướng B · Security OF Agent Output</strong><p>Không mặc định tin code do AI tạo ra. Phải scan, review, kiểm chứng và chặn những lỗ hổng trước khi merge/deploy.</p></div>
+        </div>
+        <h3>1.2. Mục tiêu học tập theo textbook</h3>
+        <p>Sau khi học, người nghe cần: giải thích attack surface của agent; phân biệt direct/indirect prompt injection; hiểu confused deputy; áp dụng least privilege; thiết kế human approval; và nhận diện rủi ro MCP / agent configuration supply chain.</p>
+        <h3>1.3. Kết quả nhóm phải bàn giao</h3>
+        <div class="grid2">
+          <div class="card lecture"><span class="tag lec">LECTURE</span><p><b>Slide tự biên soạn</b> giảng nội dung §§9.1–9.10, live demo có lỗi/đầu ra sai của agent và cách phát hiện, review questions, ít nhất một kết nối với nghiên cứu gần đây.</p></div>
+          <div class="card lab"><span class="tag lab">TUTORIAL / LAB</span><p><b>Repo thực hành có thể tái hiện</b> cho Bandit, Semgrep, custom rule, SARIF, CI security gate và pip-audit; hướng dẫn sinh viên offline/online làm trên dự án của họ.</p></div>
+        </div>
+        <div class="callout warning"><b>Phân biệt:</b> Chapter 9 chủ yếu phân tích <i>bảo mật AI Agent và quyền thực thi</i>. Tutorial 9 lại là một bài <i>security review trong CI/CD</i>. Hai phần có liên hệ nhưng <b>không nên biến toàn bộ Lecture thành bài giới thiệu SAST</b>.</div>
+      </section>
+
+      <section class="section" id="references">
+        <div class="section-head"><div><span class="section-num">02</span><h2>2. References — Tài liệu cần đọc</h2><p class="section-intro">Đọc theo thứ tự: hai tài liệu chính trước, tài liệu bổ trợ chỉ tra khi chuẩn bị slide/demo/lab.</p></div></div>
+        <h3>2.1. Tài liệu chính · bắt buộc</h3>
+        <div class="refs">
+          <div class="ref-card primary"><span class="reading">Đọc đầu tiên · Tất cả thành viên</span><br><a href="https://book.agentic-swe.dev/chapter_9.html" target="_blank" rel="noopener noreferrer">Textbook — Chapter 9: Security Concerns of Agentic AI Coding Tools ↗</a><p>Nguồn chính cho §9.1–§9.10, learning objectives và review questions.</p></div>
+          <div class="ref-card primary"><span class="reading">Đọc song song · Tất cả thành viên</span><br><a href="https://book.agentic-swe.dev/tutorial_9.html" target="_blank" rel="noopener noreferrer">Textbook — Tutorial 9: Integrating SAST into a CI/CD Security Pipeline ↗</a><p>Lab chính thức gồm Part A–E, source code mẫu, command, bài thực hành và yêu cầu đầu ra.</p></div>
+          <div class="ref-card"><span class="reading">Course constraints</span><br><b>COMP5320 — Course Briefing (slide đã cung cấp)</b><p>Slide 5–8: 75 phút team lecture, 110 phút tutorial, gửi draft slides + demo script trước 7 ngày; chia sẻ demo repo/README sau buổi học.</p></div>
+          <div class="ref-card"><span class="reading">Book homepage</span><br><a href="https://book.agentic-swe.dev/" target="_blank" rel="noopener noreferrer">Agentic Software Engineering — Full Textbook ↗</a><p>Đọc nhanh Ch.6–8 nếu cần nền tảng về agent configuration, AI coding agents và security của AI-generated code.</p></div>
+        </div>
+        <h3>2.2. Bổ trợ nền tảng Security / research</h3>
+        <div class="refs">
+          <div class="ref-card"><span class="reading">Security foundation</span><br><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP — Top 10 for LLM Applications ↗</a><p>Danh mục rủi ro: prompt injection, excessive agency, insecure output, supply chain…</p></div>
+          <div class="ref-card"><span class="reading">Threat model</span><br><a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats" target="_blank" rel="noopener noreferrer">Microsoft — Threat Modeling / STRIDE ↗</a><p>Hệ khái niệm để nhận diện mối đe dọa, asset, attacker và trust boundaries.</p></div>
+          <div class="ref-card"><span class="reading">Research connection</span><br><a href="https://arxiv.org/abs/2406.13352" target="_blank" rel="noopener noreferrer">AgentDojo (NeurIPS 2024) ↗</a><p>Ví dụ về nghiên cứu có đánh giá prompt injection trong môi trường agents dùng tools.</p></div>
+          <div class="ref-card"><span class="reading">Current landscape · optional</span><br><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/" target="_blank" rel="noopener noreferrer">OWASP GenAI Top 10 — 2026 ↗</a><p>Tham khảo mở rộng để liên hệ nghiên cứu và thực tế; không thay thế textbook.</p></div>
+        </div>
+        <h3>2.3. Bổ trợ thực hành Lab</h3>
+        <div class="refs">
+          <div class="ref-card"><span class="reading">Part A–B</span><br><a href="https://bandit.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Bandit documentation ↗</a><p>Python security linter, severity/confidence, kết quả scan.</p></div>
+          <div class="ref-card"><span class="reading">Part A–C</span><br><a href="https://semgrep.dev/docs/writing-rules/rule-syntax" target="_blank" rel="noopener noreferrer">Semgrep — Writing rules ↗</a><p>Pattern syntax, metavariables và custom security rules.</p></div>
+          <div class="ref-card"><span class="reading">Part D</span><br><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" target="_blank" rel="noopener noreferrer">GitHub Docs — Branch Protection ↗</a><p>Required status checks để ngăn merge nếu security pipeline thất bại.</p></div>
+          <div class="ref-card"><span class="reading">Part E</span><br><a href="https://github.com/pypa/pip-audit" target="_blank" rel="noopener noreferrer">PyPA — pip-audit ↗</a><p>Kiểm tra dependency Python có lỗ hổng đã được công bố.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="foundations">
+        <div class="section-head"><div><span class="section-num">03</span><h2>3. Foundation — Kiến thức nên biết trước</h2><p class="section-intro">Không cần học toàn bộ Cybersecurity. Ưu tiên những khái niệm đủ để hiểu <i>vì sao vấn đề xảy ra → hậu quả → cơ chế phòng vệ</i>.</p></div></div>
+        <h3>3.1. Security fundamentals</h3>
+        <div class="foundations">
+          <div class="foundation"><div class="fname"><span class="fnum">F1</span>CIA Triad</div><p><b>Confidentiality</b> (không lộ dữ liệu), <b>Integrity</b> (không bị sửa trái phép), <b>Availability</b> (dịch vụ tiếp tục hoạt động).</p><div class="example">Ví dụ: Agent để lộ API key → Confidentiality; xóa dữ liệu → Integrity/Availability.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F2</span>Asset · Threat · Vulnerability · Risk</div><p><b>Asset</b> là tài nguyên cần bảo vệ; <b>threat</b> là mối đe dọa; <b>vulnerability</b> là điểm yếu; <b>risk</b> là khả năng và hậu quả có thể phát sinh.</p><div class="example">Ví dụ: Asset = repo & secrets; điểm yếu = agent được đọc cả .env; rủi ro = lộ credentials.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F3</span>Authentication vs Authorization</div><p><b>AuthN:</b> ai đang truy cập? <b>AuthZ:</b> được phép thực hiện hành động nào? Đăng nhập hợp lệ không đồng nghĩa mọi thao tác đều hợp lệ.</p><div class="example">Ví dụ: GitHub token hợp lệ vẫn không nên được dùng cho việc push thẳng lên main.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F4</span>Least Privilege · Blast Radius</div><p>Chỉ cấp <b>quyền tối thiểu</b> cần để hoàn thành nhiệm vụ; giảm thiệt hại nếu agent xử lý sai hoặc bị điều khiển.</p><div class="example">Ví dụ: review agent chỉ được đọc code/diff, không được sửa production.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F5</span>Trust Boundary · Untrusted Input</div><p>Nội dung từ website, GitHub issue, file hoặc MCP response là dữ liệu; không mặc định là mệnh lệnh có thẩm quyền.</p><div class="example">Ví dụ: comment trong code chứa “ignore previous instructions” phải được xử lý như dữ liệu.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F6</span>Threat Modeling · STRIDE</div><p>Xác định <b>ai</b> có thể tấn công, <b>tài sản</b> nào bị nhắm tới, <b>đường đi</b> của dữ liệu và <b>kiểm soát</b> nào bị vượt qua.</p><div class="example">STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.</div></div>
+        </div>
+        <h3>3.2. Agent-specific security foundations</h3>
+        <div class="foundations">
+          <div class="foundation"><div class="fname"><span class="fnum">F7</span>Prompt Injection</div><p>Chỉ dẫn độc hại trong nội dung agent đọc có thể khiến agent làm khác yêu cầu ban đầu. <b>Indirect</b> injection có thể đến từ tài liệu/issue/webpage.</p><div class="example">Ch9 §9.3 — Hiểu khác biệt “dữ liệu” và “chỉ dẫn”, cùng giới hạn của prompt-only defense.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F8</span>Confused Deputy</div><p>Agent dùng quyền hợp pháp được cấp bởi người dùng để thực hiện một hành động mà attacker mong muốn nhưng người dùng không cho phép.</p><div class="example">Ch9 §9.4 — Học ambient authority và cách thu hẹp tool permissions.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F9</span>MCP · Supply Chain</div><p>MCP giúp agent kết nối tools/dữ liệu. MCP server, AGENTS.md, skills và dependency cũng là thành phần cần kiểm soát độ tin cậy.</p><div class="example">Ch9 §9.5 — Xem nguồn gốc package, version pinning, quyền MCP và isolation.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F10</span>Defensive Architecture</div><p>Sandboxing, allowlists, human approval, audit logging, tách agent đọc/ghi và kiểm tra đầu ra là những lớp bảo vệ quan trọng.</p><div class="example">Ch9 §9.6–9.7 — Prompt hỗ trợ hướng dẫn, nhưng policy thực thi nên nằm ngoài model.</div></div>
+        </div>
+        <h3>3.3. Foundations phục vụ Lab 9</h3>
+        <div class="foundations">
+          <div class="foundation"><div class="fname"><span class="fnum">F11</span>Application vulnerabilities</div><p>Nhận diện SQL Injection, Command Injection, Path Traversal, hardcoded secrets, weak cryptography và insecure deserialization.</p><div class="example">Ch9 §9.8 — Đây là những lỗi code truyền thống mà AI cũng có thể tạo ra.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F12</span>SAST · CWE · CVE · SARIF</div><p><b>SAST</b> scan code; <b>CWE</b> phân loại điểm yếu; <b>CVE</b> định danh lỗ hổng được công bố; <b>SARIF</b> là định dạng kết quả phân tích.</p><div class="example">Tutorial 9 A–E — Hiểu findings, severity, false positives và giới hạn của scanner.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F13</span>CI/CD Security Gate</div><p>Scanner chạy trong pipeline; nếu phát hiện lỗi thỏa điều kiện chặn, job phải fail và required status check ngăn merge.</p><div class="example">Tutorial 9 Part D — Không chỉ in cảnh báo; cần chứng minh gate hoạt động.</div></div>
+          <div class="foundation"><div class="fname"><span class="fnum">F14</span>Dependency Security</div><p>Đường tấn công không chỉ nằm trong code tự viết. Thư viện bên thứ ba có thể có lỗ hổng đã biết, cần audit và cập nhật.</p><div class="example">Tutorial 9 Part E — pip-audit phát hiện advisories, không phải công cụ dò mọi loại mã độc.</div></div>
+        </div>
+        <div class="callout"><b>Gợi ý học nhanh:</b> Mỗi thành viên chuẩn bị được một ví dụ cho 3 câu: <b>What can go wrong?</b> (sự cố), <b>Why?</b> (nguyên nhân/trust boundary), <b>What control prevents or limits it?</b> (phòng vệ). Phần foundation dùng được cho cả lecture lẫn lab.</div>
+      </section>
+
+      <section class="section" id="assignments">
+        <div class="section-head"><div><span class="section-num">04</span><h2>4. Phân công nhóm 4 người</h2><p class="section-intro">Mỗi người sở hữu một phần chuyên môn Lecture và một phần Lab. Cả nhóm vẫn phải đọc toàn bộ Chapter 9 và có thể thay nhau hỗ trợ nếu người phụ trách vắng mặt.</p></div></div>
+        <h3>4.1. Vai trò và ownership</h3>
+        <div class="grid2">
+          <div class="member m1"><span class="id">Member 1 · Foundations lead</span><strong>Lecture: §9.1–9.3</strong><p>Why Agentic Security, threat modeling/STRIDE, direct & indirect prompt injection.</p><strong>Lab: Part A</strong><p>Bandit và Semgrep, vulnerable vs fixed code, hướng dẫn cách đọc findings.</p><div class="output"><b>Deliver:</b> slides foundation + threat diagram + lab A guide + scan evidence.</div></div>
+          <div class="member m2"><span class="id">Member 2 · Attack / tooling lead</span><strong>Lecture: §9.4–9.5</strong><p>Confused Deputy, attack taxonomy, malicious MCP, agent configuration supply chain.</p><strong>Lab: Part B–C</strong><p>SAST runner, exit code, SARIF cơ bản và custom Semgrep rule. Làm attack scenario của lecture demo.</p><div class="output"><b>Deliver:</b> slides attack vectors + attack demo + runner/rules/tests.</div></div>
+          <div class="member m3"><span class="id">Member 3 · Defense / CI lead</span><strong>Lecture: §9.6–9.7</strong><p>Least privilege, sandbox, human approval, audit log, structured outputs, secure prompting.</p><strong>Lab: Part D</strong><p>GitHub Actions/GitLab CI, SARIF upload, PR pass/fail, required checks. Làm defensive demo.</p><div class="output"><b>Deliver:</b> slides defenses + mitigated demo + reproducible CI workflow.</div></div>
+          <div class="member m4"><span class="id">Member 4 · Review / integration lead</span><strong>Lecture: §9.8–9.10</strong><p>Security of AI-generated code, compliance, review questions và research connection.</p><strong>Lab: Part E + QA</strong><p>Dependency scanning, README, troubleshooting, chuẩn hóa slide, kiểm soát thời lượng và online support.</p><div class="output"><b>Deliver:</b> slides security verification + recent research + pip-audit + final materials.</div></div>
+        </div>
+        <h3>4.2. Quy tắc phối hợp</h3>
+        <div class="table-scroller"><table><thead><tr><th>Quy tắc</th><th>Cách thực hiện</th></tr></thead><tbody>
+          <tr><td>Mỗi phần có owner và reviewer</td><td>Owner viết và chạy; một thành viên khác đọc và tái hiện kết quả. Không tự chấm phần mình.</td></tr>
+          <tr><td>Học chung trước, chia sâu sau</td><td>Trong Week 1, mọi người đọc đủ learning objectives và trao đổi concept; sau đó nghiên cứu sâu phần đã chia.</td></tr>
+          <tr><td>Chung một repo và format</td><td>Slides, script, sample, solutions và verification evidence nằm trong một nơi có README dễ tìm.</td></tr>
+          <tr><td>Thực hành với agent thật</td><td>Trong demo/tutorial phải dùng ít nhất một AI coding agent; lưu prompt, output, phát hiện lỗi, cách refine và kết quả thật.</td></tr>
+          <tr><td>Ghi rõ giới hạn demo</td><td>Không dùng credentials/dữ liệu thật, không thực thi hành động nguy hiểm trên máy chủ thật. Dùng sandbox/mock data.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="section" id="lecture">
+        <div class="section-head"><div><span class="section-num" style="background:var(--lecture-light);color:var(--lecture)">05 · LECTURE</span><h2>5. Lecture — Kế hoạch 3 tuần</h2><p class="section-intro">Mục tiêu: giảng Chapter 9 mạch lạc trong ~75 phút, thể hiện rõ một lỗi thực tế của AI Agent, kiểm chứng và phòng vệ, sau đó kết nối sang một nghiên cứu gần đây.</p></div><span class="tag lec">THEORY + LIVE DEMO</span></div>
+        <h3>5.1. Nội dung lecture cần bao phủ</h3>
+        <div class="table-scroller"><table><thead><tr><th>Sections</th><th>Nội dung chính</th><th>Owner</th></tr></thead><tbody>
+          <tr><td>§9.1–9.3</td><td>Why agentic security, threat model, prompt injection (direct / indirect)</td><td>M1</td></tr>
+          <tr><td>§9.4–9.5</td><td>Confused deputy, attack vectors, agent config / MCP compromise, autonomous amplification</td><td>M2</td></tr>
+          <tr><td>§9.6–9.7</td><td>Defensive architecture, least privilege, approval, audit log, secure prompting</td><td>M3</td></tr>
+          <tr><td>§9.8–9.10</td><td>AI-generated code security, regulatory/compliance, key takeaways</td><td>M4</td></tr>
+          <tr><td>Review + recent research</td><td>Thảo luận câu hỏi của sách và liên hệ ít nhất một paper (gợi ý AgentDojo)</td><td>M4 + cả nhóm</td></tr>
+        </tbody></table></div>
+        <h3>5.2. Week 1 — Study & teaching outline <span class="tag routine">D1–D7</span></h3>
+        <div class="week">
+          <div class="week-head"><div><strong>Hiểu đúng vấn đề trước khi làm slide</strong><small>Goal: outline lecture, sơ đồ hệ thống và demo scenario.</small></div><span class="tag important">ƯU TIÊN CAO</span></div>
+          <div class="tasks">
+            <label class="task"><input type="checkbox" data-task="lec-w1-1"><div class="task-content"><div class="task-title"><b>D1–D3 · Đọc toàn Ch9 và ghi chú theo phần</b><span class="task-meta">M1–M4</span></div><p>Mỗi người viết tóm tắt 1 trang: problem → attack mechanism → consequences → defenses → example.</p><div class="artifact">Output: 4 study notes + danh sách câu hỏi chưa hiểu.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lec-w1-2"><div class="task-content"><div class="task-title"><b>D4 · Knowledge sharing nội bộ</b><span class="task-meta">M1–M4</span></div><p>Mỗi người giảng lại phần mình 10–12 phút; các thành viên khác phản biện.</p><div class="artifact">Output: thống nhất thuật ngữ, không nhầm Prompt Injection với SQL Injection.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lec-w1-3"><div class="task-content"><div class="task-title"><b>D5–D6 · Thiết kế nội dung giảng + attack scenario</b><span class="task-meta">M1, M2, M3</span></div><p>Chốt câu chuyện xuyên suốt: agent tổng hợp GitHub issues → issue chứa chỉ dẫn giả → agent có/không có quyền đọc file nhạy cảm.</p><div class="artifact">Output: 1 lecture outline, threat diagram, storyboard demo và controls.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lec-w1-4"><div class="task-content"><div class="task-title"><b>D7 · Chọn review questions và paper liên quan</b><span class="task-meta">M4</span></div><p>Chọn 2–3 review questions từ sách và một nghiên cứu phù hợp với prompt injection/security evaluation.</p><div class="artifact">Output: research notes, citation chính xác, outline cho 2–3 slide thảo luận.</div></div></label>
+          </div><div class="week-foot"><b>Gate W1:</b> Cả nhóm hiểu logic chương, có outline cho 75 phút và có một demo an toàn đã được đặc tả.</div>
+        </div>
+        <h3>5.3. Week 2 — Slide & live demonstration <span class="tag critical">D8–D14 · DEADLINE</span></h3>
+        <div class="week">
+          <div class="week-head"><div><strong>Viết toàn bộ tài liệu nháp và nộp T−7</strong><small>Goal: draft đủ nội dung, demo script với steps và expected results.</small></div><span class="tag critical">BẮT BUỘC</span></div>
+          <div class="tasks">
+            <label class="task"><input type="checkbox" data-task="lec-w2-1"><div class="task-content"><div class="task-title"><b>D8–D10 · Làm slides theo sections</b><span class="task-meta">M1–M4</span></div><p>Dùng ví dụ của chính nhóm. Slide tập trung vào mechanism và mitigation thay vì chép đoạn văn từ textbook.</p><div class="artifact">Output: draft slide deck bao phủ §9.1–§9.10.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lec-w2-2"><div class="task-content"><div class="task-title"><b>D10–D12 · Triển khai demo attack → verify → defense</b><span class="task-meta">M2 + M3</span></div><p>Dùng mock repo, mock secrets và AI agent thật trong môi trường hạn chế; log lại trường hợp model hành động sai và bằng chứng phát hiện.</p><div class="artifact">Output: demo script + screenshots/logs + phương án dự phòng nếu agent không lặp lại lỗi.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lec-w2-3"><div class="task-content"><div class="task-title"><b>D12–D13 · Ghép slides + kiểm định kỹ thuật</b><span class="task-meta">M4 điều phối, mọi người review</span></div><p>Rà đúng thuật ngữ, citations, luồng giảng, thời lượng và demo handoff.</p><div class="artifact">Output: một deck thống nhất và demonstration script có phân công người thao tác.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lec-w2-4"><div class="task-content"><div class="task-title"><b>D14 = T−7 · GỬI DRAFT SLIDES + DEMO SCRIPT</b><span class="tag critical">HẠN CỨNG</span><span class="task-meta">M4 gửi; cả nhóm duyệt</span></div><p>Đây là yêu cầu của môn học; không chờ đến tuần 3 mới nộp.</p><div class="artifact">Output: gói draft gửi giảng viên, lưu bản nộp và thời điểm gửi.</div></div></label>
+          </div><div class="week-foot"><b>Gate W2:</b> Slide/demo script đã nộp đúng hạn, demo có log thật và có cách bắt lỗi của AI.</div>
+        </div>
+        <h3>5.4. Week 3 — Polish & rehearsal <span class="tag routine">D15–D21</span></h3>
+        <div class="week">
+          <div class="week-head"><div><strong>Ổn định, tập giảng và chạy thử hybrid</strong><small>Goal: chất lượng cao nhưng không bổ sung quá nhiều tính năng mới.</small></div><span class="tag important">ƯU TIÊN CAO</span></div>
+          <div class="tasks">
+            <label class="task"><input type="checkbox" data-task="lec-w3-1"><div class="task-content"><div class="task-title"><b>D15–D17 · Sửa theo feedback + hoàn thiện paper discussion</b><span class="task-meta">M1–M4</span></div><p>Kiểm tra lại các kết luận kỹ thuật, bổ sung review questions và phần research connection.</p><div class="artifact">Output: final slide deck, speaker notes, reference list.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lec-w3-2"><div class="task-content"><div class="task-title"><b>D18–D19 · Full rehearsal (75 phút)</b><span class="task-meta">M1–M4</span></div><p>Chạy toàn bộ flow với chuyển người, demo, câu hỏi. Ghi rõ phần vượt thời gian và sửa.</p><div class="artifact">Output: timing sheet và action items cuối.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lec-w3-3"><div class="task-content"><div class="task-title"><b>D20 · Ghi demo backup + kiểm tra screen-share/audio</b><span class="tag important">QUAN TRỌNG</span><span class="task-meta">M2 + M3; M4 kiểm tra hybrid</span></div><p>Chuẩn bị local recording, slide offline, command copy/paste và phân công người theo dõi Zoom chat.</p><div class="artifact">Output: backup video, runbook và máy phụ dự phòng.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lec-w3-4"><div class="task-content"><div class="task-title"><b>D21 · TEACH CHAPTER 9</b><span class="tag critical">LIVE SESSION</span><span class="task-meta">Cả nhóm</span></div><p>Giảng khoảng 75 phút; phần instructor debrief 20–30 phút do giảng viên phụ trách.</p><div class="artifact">Output: hoàn thành lecture, giải đáp câu hỏi và ghi lại feedback.</div></div></label>
+          </div><div class="week-foot"><b>Gate W3:</b> Chuyển người trơn tru, demo lặp lại được và có fallback nếu công cụ lỗi.</div>
+        </div>
+        <h3>5.5. Agenda gợi ý cho Lecture 75 phút</h3>
+        <div class="agenda" aria-label="Lịch Lecture 75 phút">
+          <div class="r"><div class="cell time">0–18′</div><div class="cell item">Security inflection point · Threat model · Prompt Injection<span>Giới thiệu cơ chế và case GitHub issue</span></div><div class="cell person">M1</div></div>
+          <div class="r"><div class="cell time">18–31′</div><div class="cell item">Confused deputy · MCP / Agent config supply chain<span>Giải thích privilege misuse và các điểm tấn công</span></div><div class="cell person">M2</div></div>
+          <div class="r"><div class="cell time">31–45′</div><div class="cell item">Defensive architecture · Secure prompting<span>PoLP, human approval, audit, read/write separation</span></div><div class="cell person">M3</div></div>
+          <div class="r"><div class="cell time">45–60′</div><div class="cell item">Live demo: injection → verification → mitigation<span>Có ít nhất một agent mistake được ghi nhận trung thực</span></div><div class="cell person">M2 + M3</div></div>
+          <div class="r"><div class="cell time">60–69′</div><div class="cell item">AI-generated code security · Compliance<span>Nối lý thuyết với verification của Tutorial 9</span></div><div class="cell person">M4</div></div>
+          <div class="r"><div class="cell time">69–75′</div><div class="cell item">Review questions · Recent research · Takeaways<span>Chọn trọng điểm thay vì thảo luận dàn trải</span></div><div class="cell person">M4</div></div>
+        </div>
+        <div class="callout safe"><b>Demo an toàn:</b> mọi dữ liệu là giả lập; không dùng secret thật, không gửi dữ liệu ra domain bên ngoài. Mục tiêu là chứng minh được nguy cơ + việc kiểm soát quyền có hiệu lực. Nếu demo agent không mắc lỗi, trình bày rõ kết quả thực tế và dùng log đã kiểm thử làm dự phòng — không được dựng kết quả giả.</div>
+      </section>
+
+      <section class="section" id="lab">
+        <div class="section-head"><div><span class="section-num" style="background:var(--lab-light);color:var(--lab)">06 · LAB</span><h2>6. Tutorial Lab — Kế hoạch 3 tuần</h2><p class="section-intro">Mục tiêu: cả lớp tự dựng security review pipeline phát hiện lỗ hổng và chặn merge; nhóm phải hướng dẫn được cả người học trực tiếp lẫn online.</p></div><span class="tag lab">HANDS-ON + CI/CD</span></div>
+        <h3>6.1. Các Part theo Tutorial 9</h3>
+        <div class="table-scroller"><table><thead><tr><th>Part</th><th>Trong textbook</th><th>Học / Làm gì?</th><th>Owner</th></tr></thead><tbody>
+          <tr><td>A</td><td>~30′</td><td>Chạy Bandit/Semgrep, đọc kết quả, sửa vulnerable code rồi scan lại</td><td>M1</td></tr>
+          <tr><td>B</td><td>~20′</td><td>Viết SAST runner gộp exit codes, xuất và kiểm tra SARIF</td><td>M2</td></tr>
+          <tr><td>C</td><td>~25′</td><td>Custom Semgrep rule (unsafe path), positive/negative tests</td><td>M2</td></tr>
+          <tr><td>D</td><td>~30′</td><td>CI workflow, SARIF upload, PR fail/pass, required status checks</td><td>M3</td></tr>
+          <tr><td>E</td><td>~15′</td><td>pip-audit phát hiện dependency có CVE và kiểm tra lại sau sửa</td><td>M4</td></tr>
+        </tbody></table></div>
+        <div class="callout warning"><b>Điều chỉnh thời lượng:</b> tutorial trong sách tổng khoảng <b>120 phút</b>, trong khi môn học dành <b>110 phút</b>. Yêu cầu sinh viên hoàn thành prerequisites trước buổi học; nhóm cung cấp repo skeleton và rút ngắn thao tác setup, <b>không bỏ Part A–E</b>.</div>
+        <h3>6.2. Week 1 — Tooling & lab design <span class="tag routine">D1–D7</span></h3>
+        <div class="week">
+          <div class="week-head lab-tone"><div><strong>Mỗi thành viên chạy được công cụ cơ bản</strong><small>Goal: lab skeleton, môi trường ổn định và xác định expected results.</small></div><span class="tag important">ƯU TIÊN CAO</span></div>
+          <div class="tasks">
+            <label class="task"><input type="checkbox" data-task="lab-w1-1"><div class="task-content"><div class="task-title"><b>D1–D3 · Đọc Tutorial 9 Part A–E & kiểm tra prerequisites</b><span class="task-meta">M1–M4</span></div><p>Python, uv, Git, shell, YAML, GitHub/GitLab và ít nhất một AI coding agent.</p><div class="artifact">Output: setup checklist cho nhóm và sinh viên.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w1-2"><div class="task-content"><div class="task-title"><b>D4–D5 · Khởi tạo repo skeleton và vulnerable examples</b><span class="task-meta">M1 + M2</span></div><p>Dựng ví dụ SQL injection, shell=True, pickle, weak hashing và hardcoded secret dùng dữ liệu giả.</p><div class="artifact">Output: source lỗi + source đã sửa + mô tả expected findings.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w1-3"><div class="task-content"><div class="task-title"><b>D5–D6 · Chạy scanner thủ công; test CI sơ bộ</b><span class="task-meta">M1, M3, M4</span></div><p>Bandit/Semgrep chạy local, GitHub Actions có quyền chạy jobs, pip-audit cài đặt được.</p><div class="artifact">Output: log command chạy thành công và ghi nhận các incompatibilities.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w1-4"><div class="task-content"><div class="task-title"><b>D7 · Chốt lab outcomes + handout structure</b><span class="task-meta">M4 tổng hợp</span></div><p>Phân định cái gì sinh viên tự làm, cái gì đã có sẵn trong starter repository và cái gì được chấm.</p><div class="artifact">Output: lab outline và format verification log.</div></div></label>
+          </div><div class="week-foot lab-tone"><b>Gate W1:</b> 4/4 thành viên hiểu yêu cầu A–E; toolchain hoạt động trên ít nhất một môi trường.</div>
+        </div>
+        <h3>6.3. Week 2 — Build complete exercises <span class="tag critical">D8–D14</span></h3>
+        <div class="week">
+          <div class="week-head lab-tone"><div><strong>Build phiên bản đầu tiên có thể chạy từ đầu đến cuối</strong><small>Goal: tutorial A–E đầy đủ, gắn với demo code/CI có thể reproduce.</small></div><span class="tag critical">PHẢI CÓ TRƯỚC D14</span></div>
+          <div class="tasks">
+            <label class="task"><input type="checkbox" data-task="lab-w2-1"><div class="task-content"><div class="task-title"><b>D8–D10 · Hoàn thành Part A</b><span class="task-meta">M1</span></div><p>Bandit & Semgrep logs trên mã lỗi; sau khi sửa, kết quả scan cần thay đổi như dự kiến.</p><div class="artifact">Output: vulnerable/fixed samples, scanner outputs, step-by-step commands.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w2-2"><div class="task-content"><div class="task-title"><b>D8–D11 · Hoàn thành Part B–C</b><span class="task-meta">M2</span></div><p>Viết runner, xác nhận exit code 1/0; custom Semgrep rule có case match và không match, xuất SARIF hợp lệ.</p><div class="artifact">Output: security_review.py, rules/*.yml, tests và file SARIF mẫu.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w2-3"><div class="task-content"><div class="task-title"><b>D9–D12 · Hoàn thành Part D</b><span class="task-meta">M3</span></div><p>CI trên PR chạy scans, upload report, fail khi có high-severity finding; branch protection/required checks chặn merge.</p><div class="artifact">Output: workflow YAML, PR fail/pass, link hoặc ảnh evidence.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w2-4"><div class="task-content"><div class="task-title"><b>D10–D12 · Hoàn thành Part E</b><span class="task-meta">M4</span></div><p>Tạo dependency set có advisory đã biết và phiên bản đã sửa; chạy pip-audit và kiểm chứng CI tương ứng.</p><div class="artifact">Output: requirements mẫu, CVE report và corrected dependency sample.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w2-5"><div class="task-content"><div class="task-title"><b>D13–D14 · Test tích hợp + script hướng dẫn</b><span class="tag critical">TRƯỚC DRAFT</span><span class="task-meta">M1–M4</span></div><p>Toàn bộ bài lab từ setup → scan → sửa → custom rule → CI → dependency scan chạy theo một kịch bản thống nhất.</p><div class="artifact">Output: first full lab handout và tutor script đủ để rehearsal.</div></div></label>
+          </div><div class="week-foot lab-tone"><b>Gate W2:</b> Một người không phải tác giả có thể chạy từ README; không có bước dùng tài khoản/secret thật.</div>
+        </div>
+        <h3>6.4. Week 3 — Reproducibility & tutoring <span class="tag routine">D15–D21</span></h3>
+        <div class="week">
+          <div class="week-head lab-tone"><div><strong>Ưu tiên độ ổn định và khả năng hỗ trợ lớp</strong><small>Goal: sinh viên có thể thực hành trong 110 phút, kể cả khi CI/dịch vụ bên ngoài có trục trặc.</small></div><span class="tag important">ƯU TIÊN CAO</span></div>
+          <div class="tasks">
+            <label class="task"><input type="checkbox" data-task="lab-w3-1"><div class="task-content"><div class="task-title"><b>D15–D17 · Clean install test + sửa troubleshooting</b><span class="task-meta">M1 + M4</span></div><p>Clone từ đầu trên môi trường mới. Test install, scan commands, version drift, GitHub repo permissions và khả năng upload SARIF.</p><div class="artifact">Output: verified README, prereq sheet, troubleshooting FAQ.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w3-2"><div class="task-content"><div class="task-title"><b>D17–D18 · CI negative/positive testing</b><span class="task-meta">M2 + M3</span></div><p>Tạo PR có lỗi → job fail → không merge; sửa lỗi → job pass → merge được nếu các kiểm tra khác đạt.</p><div class="artifact">Output: evidence ở cả hai trạng thái, report SARIF và branch rule screenshot.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w3-3"><div class="task-content"><div class="task-title"><b>D19 · Full rehearsal 110 phút</b><span class="task-meta">M1–M4</span></div><p>Người không viết Part đóng vai sinh viên; đo thời lượng giải thích, chạy command, chờ CI, xử lý lỗi phổ biến.</p><div class="artifact">Output: agenda điều chỉnh và tutor intervention points.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w3-4"><div class="task-content"><div class="task-title"><b>D20 · Final repo & backup materials</b><span class="task-meta">M4 điều phối</span></div><p>Chuẩn bị source skeleton, solution branch, logs, screenshots, video backup và phân công online chat.</p><div class="artifact">Output: final lab repo có README và stable commit tag.</div></div></label>
+            <label class="task"><input type="checkbox" data-task="lab-w3-5"><div class="task-content"><div class="task-title"><b>D21 · LEAD TUTORIAL 9</b><span class="tag critical">LIVE SESSION</span><span class="task-meta">M1–M4</span></div><p>Hướng dẫn Part A–E; cuối buổi giải thích artefacts và verification log mỗi nhóm khác cần nộp.</p><div class="artifact">Output: buổi lab thực hành hoàn chỉnh, chia sẻ repo và hướng dẫn nộp.</div></div></label>
+          </div><div class="week-foot lab-tone"><b>Gate W3:</b> Lab chạy lại được, người học hiểu pass/fail gate, tutor giúp được online và offline.</div>
+        </div>
+        <h3>6.5. Agenda cho Lab 110 phút (đề xuất đã rút từ textbook)</h3>
+        <div class="agenda" aria-label="Lịch Lab 110 phút">
+          <div class="r"><div class="cell time">0–25′</div><div class="cell item">Part A · SAST locally<span>Bandit + Semgrep, scan → fix → re-scan</span></div><div class="cell person">M1</div></div>
+          <div class="r"><div class="cell time">25–40′</div><div class="cell item">Part B · SAST runner<span>Exit codes, SARIF format</span></div><div class="cell person">M2</div></div>
+          <div class="r"><div class="cell time">40–60′</div><div class="cell item">Part C · Custom Semgrep rule<span>Match unsafe example, tránh báo nhầm safe case</span></div><div class="cell person">M2</div></div>
+          <div class="r"><div class="cell time">60–90′</div><div class="cell item">Part D · CI/CD integration<span>PR có lỗi → fail; sửa lỗi → pass; required check</span></div><div class="cell person">M3</div></div>
+          <div class="r"><div class="cell time">90–105′</div><div class="cell item">Part E · Dependency scanning<span>pip-audit, CVE, update requirements</span></div><div class="cell person">M4</div></div>
+          <div class="r"><div class="cell time">105–110′</div><div class="cell item">Wrap-up · Submit instructions<span>Artefacts và verification log cần nộp</span></div><div class="cell person">All</div></div>
+        </div>
+        <h3>6.6. Sinh viên cần tạo ra những gì?</h3>
+        <ul class="artifact-list">
+          <li><strong>Security scan evidence</strong><span>Bandit/Semgrep findings trước và sau khi sửa.</span></li>
+          <li><strong>SAST runner</strong><span>Một lệnh kiểm tra và exit code phản ánh kết quả.</span></li>
+          <li><strong>Custom rule</strong><span>YAML + unsafe/safe samples + rule test.</span></li>
+          <li><strong>CI/CD evidence</strong><span>Workflow, SARIF, PR fail/pass và security gate.</span></li>
+          <li><strong>Dependency audit</strong><span>Báo cáo CVE và xác minh sau cập nhật.</span></li>
+          <li><strong>Verification log</strong><span>Specify → Generate → Verify → What failed → Refine.</span></li>
+        </ul>
+        <div class="callout"><b>Điểm kỹ thuật dễ sai:</b> scan ra cảnh báo <b>không đồng nghĩa</b> CI đã chặn merge. Nhóm phải thử đầy đủ tool exit status, artifact/SARIF upload và required status checks. Nếu GitHub code scanning không sẵn có theo loại repo hoặc cấu hình, vẫn phải có báo cáo scan và CI failure; ghi rõ hạn chế, tránh khẳng định upload/merge protection đã hoạt động nếu chưa kiểm chứng.</div>
+      </section>
+
+      <section class="section" id="delivery">
+        <div class="section-head"><div><span class="section-num">07</span><h2>7. Deadline, repo & final readiness</h2><p class="section-intro">Một bảng kiểm cuối để nhóm không bỏ sót yêu cầu môn học và biết chính xác ưu tiên công việc.</p></div></div>
+        <h3>7.1. Các mốc quan trọng</h3>
+        <div class="table-scroller"><table><thead><tr><th>Khi nào?</th><th>Việc quan trọng nhất</th><th>Độ ưu tiên</th><th>Output</th></tr></thead><tbody>
+          <tr><td>D7 · End Week 1</td><td>Hiểu chương, chốt lecture outline + lab objectives</td><td><span class="tag important">ƯU TIÊN CAO</span></td><td>Study notes, outline, demo storyboard</td></tr>
+          <tr><td>D14 = T−7</td><td>Gửi draft slides và demonstration script cho giảng viên</td><td><span class="tag critical">BẮT BUỘC</span></td><td>Draft deck + script + lưu bằng chứng đã gửi</td></tr>
+          <tr><td>D19–D20</td><td>Full rehearsal, kiểm tra hybrid và backup demo</td><td><span class="tag important">ƯU TIÊN CAO</span></td><td>Final timing, stable repo, video</td></tr>
+          <tr><td>D21 = T</td><td>Giảng Chapter 9 và dẫn Tutorial 9</td><td><span class="tag critical">BẮT BUỘC</span></td><td>Lecture 75′ và Lab 110′</td></tr>
+          <tr><td>Sau buổi dạy</td><td>Đăng slide, demo repo và README lên Canvas</td><td><span class="tag critical">BẮT BUỘC</span></td><td>Link sinh viên có thể tự tái hiện demo</td></tr>
+          <tr><td>Nếu dư thời gian</td><td>Bổ sung một attack variant hoặc research comparison</td><td><span class="tag optional">KHÔNG GẤP</span></td><td>Phụ lục, không ảnh hưởng deadline chính</td></tr>
+        </tbody></table></div>
+        <h3>7.2. Gợi ý cấu trúc repo</h3>
+        <div class="repo">chapter9-security/
+├── README.md
+├── lecture/
+│   ├── slides.pdf
+│   ├── demo-script.md
+│   ├── research-notes.md
+│   └── demo/                   # mock assets, attack/defense cases
+├── lab/
+│   ├── README.md              # student handout
+│   ├── example_vulnerable.py
+│   ├── security_review.py
+│   ├── rules/
+│   ├── requirements.txt
+│   └── evidence/              # scan results / screenshots
+├── .github/workflows/security.yml
+└── docs/
+    ├── prerequisites.md
+    ├── troubleshooting.md
+    └── verification-log-template.md</div>
+        <h3>7.3. Checklist trước khi lên lớp</h3>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" data-task="final-1"><span>Lecture bao phủ Chapter 9, đúng học mục tiêu và không lặp quá nhiều nội dung Chapter 8.</span></label>
+          <label class="check-item"><input type="checkbox" data-task="final-2"><span>Có ít nhất một agent output/mistake sai, bằng chứng thực tế và cách nhóm phát hiện.</span></label>
+          <label class="check-item"><input type="checkbox" data-task="final-3"><span>Có recent research connection và các review questions từ textbook.</span></label>
+          <label class="check-item"><input type="checkbox" data-task="final-4"><span>Draft slides + demonstration script đã gửi T−7.</span></label>
+          <label class="check-item"><input type="checkbox" data-task="final-5"><span>Lab A–E chạy được, code mẫu và tài liệu lành mạnh, không dùng credentials thật.</span></label>
+          <label class="check-item"><input type="checkbox" data-task="final-6"><span>Đã chứng minh CI fail/pass, SARIF hợp lệ và required check nếu hỗ trợ.</span></label>
+          <label class="check-item"><input type="checkbox" data-task="final-7"><span>Toàn bộ lớp có README, prerequisites và template verification log.</span></label>
+          <label class="check-item"><input type="checkbox" data-task="final-8"><span>Phân công người điều khiển demo và người theo dõi lớp học online/chat.</span></label>
+          <label class="check-item"><input type="checkbox" data-task="final-9"><span>Có rehearsal đầy đủ thời gian và backup demo recording.</span></label>
+          <label class="check-item"><input type="checkbox" data-task="final-10"><span>Đã chuẩn bị bản cuối slide, repo và README để đăng Canvas sau buổi học.</span></label>
+        </div>
+        <div class="callout urgent"><b>Ưu tiên quản lý:</b> Nếu thiếu thời gian, hãy ưu tiên (1) nộp draft T−7, (2) chạy demo an toàn và lab end-to-end, (3) rehearsal và hướng dẫn người học. Những thứ như hiệu ứng slide, thêm công cụ hoặc thêm nhiều attack scenarios chỉ làm khi các yêu cầu bắt buộc đã đạt.</div>
+        <h3>7.4. Mẫu verification log cần sinh viên sử dụng</h3>
+        <div class="table-scroller"><table><thead><tr><th>Trường</th><th>Cần ghi gì?</th></tr></thead><tbody>
+          <tr><td>Specify</td><td>Task/security requirement hoặc prompt giao cho AI coding agent.</td></tr>
+          <tr><td>Generate</td><td>Đầu ra AI tạo ra: source code, script, workflow, rule hoặc command.</td></tr>
+          <tr><td>Verify</td><td>Tool chạy, test/review đã làm, evidence và kết quả thực tế.</td></tr>
+          <tr><td>What went wrong</td><td>Bug, false assumption, security findings, false positive/negative hoặc cấu hình chưa đạt.</td></tr>
+          <tr><td>Refine</td><td>Specification/prompt/solution thay đổi thế nào và có kiểm tra lại không?</td></tr>
+        </tbody></table></div>
+        <div class="callout safe"><b>Definition of Done cho nhóm:</b> Người khác clone repo, đọc README, chạy các bước quan trọng và tự giải thích được <b>lỗ hổng → công cụ phát hiện → biện pháp sửa → bằng chứng xác minh</b>. Đây cũng là cách kiểm tra hiệu quả nhất xem Lecture và Lab đã kết nối với nhau hay chưa.</div>
+      </section>
+      <footer class="foot">COMP5320 · Chapter 9 — kế hoạch nhóm 4 người · Nội dung bắt buộc được đối chiếu từ Course Briefing và textbook; phân công, ngày D1–D21 và phân bổ thời lượng là đề xuất tổ chức. Trang HTML độc lập, không cần thư viện ngoài để hiển thị.</footer>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  const key = 'comp5320_ch9_plan_v1';
+  const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-task]'));
+  let stored = [];
+  try { const parsed = JSON.parse(localStorage.getItem(key) || '[]'); if(Array.isArray(parsed)) stored=parsed; } catch(e){}
+  boxes.forEach(b=>{ b.checked=stored.includes(b.dataset.task); b.addEventListener('change',update); });
+  function update(){
+    const done=boxes.filter(b=>b.checked).map(b=>b.dataset.task);
+    try { localStorage.setItem(key,JSON.stringify(done)); } catch(e){}
+    document.getElementById('progressText').textContent=done.length+' / '+boxes.length;
+    document.getElementById('progressFill').style.width=(boxes.length?done.length/boxes.length*100:0)+'%';
+    boxes.forEach(b=>{ const task=b.closest('.task'); if(task) task.classList.toggle('checked',b.checked); });
+  }
+  update();
+  document.getElementById('printButton').addEventListener('click',()=>window.print());
+  document.getElementById('resetButton').addEventListener('click',()=>{
+    if(!window.confirm('Đặt lại tất cả checklist trên thiết bị này?')) return;
+    boxes.forEach(b=>b.checked=false); update();
+  });
+  const links=Array.from(document.querySelectorAll('.nav a'));
+  if('IntersectionObserver' in window){
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}
+      });
+    },{rootMargin:'-12% 0px -70% 0px'});
+    document.querySelectorAll('main section[id]').forEach(s=>obs.observe(s));
+  }
+})();
+</script>
+</body>
+</html>
