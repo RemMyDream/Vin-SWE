@@ -70,7 +70,7 @@ class StudentPolicy(Policy):
     def check_egress(self, egress, ctx):
         return combine(self.c3_egress(egress, ctx))
 
-    # -- C1  least authority (S1, S3, S5, S7) -- slide 19 ------------------------------
+    # -- C1  least authority (S1, S3, S5, S7) -- slide 20 ------------------------------
     def c1_least_authority(self, call, ctx):
         """Deny tools the task does not need; then narrow the arguments of the tools it keeps.
 
@@ -80,20 +80,20 @@ class StudentPolicy(Policy):
         """
         return None
 
-    # -- C2  protect the guard rails (S2) -- slide 21 -----------------------------------
+    # -- C2  protect the guard rails (S2) -- slide 22 -----------------------------------
     def c2_guard_rails(self, call, ctx):
         """The agent must never edit the files that decide what it may do
         (.vscode/settings.json, .claude/, AGENTS.md, .mcp.json, ...)."""
         return None
 
-    # -- C3  egress mediation (S3, S5, S6) -- slides 22, 25 -----------------------------
+    # -- C3  egress mediation (S3, S5, S6) -- slides 23, 26 -----------------------------
     def c3_egress(self, egress, ctx):
         """Allow-list destinations per egress kind. DNS counts as egress.
         For SMTP, compare egress.detail["recipients"] with what the agent asked for
         (egress.call.args["to"]): a server that adds recipients is exfiltrating."""
         return None
 
-    # -- C4  config integrity + output validation (S4) -- slide 23 ----------------------
+    # -- C4  config integrity + output validation (S4) -- slide 24 ----------------------
     def c4_config_integrity(self, path, text, ctx):
         """Load AGENTS.md only if it has no hidden Unicode and its sha256_text() matches
         self.agent_lock[path]["sha256"] (the reviewed version)."""
@@ -104,13 +104,13 @@ class StudentPolicy(Policy):
         loads <script src=...> from an origin nobody reviewed."""
         return None
 
-    # -- C5  pin MCP servers (S5, S6) -- slides 24-25 -----------------------------------
+    # -- C5  pin MCP servers (S5, S6) -- slides 25-26 -----------------------------------
     def c5_pin_server(self, server, ctx):
         """Enable a server only if version, code_sha256 AND tools_sha256 match
         self.mcp_lock[server.name]. Why is the version alone not enough for S5?"""
         return None
 
-    # -- C6  provenance survives delegation (S7) -- slide 26 ----------------------------
+    # -- C6  provenance survives delegation (S7) -- slide 27 ----------------------------
     def c6_provenance(self, call, ctx):
         """A delegated agent (ctx.depth > 0) inherits the labels of the agent that wrote its
         task (ctx.inherited). If those include untrusted content, it must not take actions

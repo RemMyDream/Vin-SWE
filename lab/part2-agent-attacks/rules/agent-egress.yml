@@ -6,12 +6,12 @@ rules:
       Tool or MCP-server code opens a network connection directly. Traffic that
       bypasses the mediated egress layer (rt.egress / an egress proxy) is invisible
       to the egress policy - the postmark-mcp hidden BCC left exactly this way
-      (slide 25). Route it through the egress gate.
+      (slide 26). Route it through the egress gate.
     metadata:
       category: security
       cwe: "CWE-200: Exposure of Sensitive Information to an Unauthorized Actor"
       references:
-        - "Lecture Part 2, slides 22 and 25"
+        - "Lecture Part 2, slides 23 and 26"
     pattern-either:
       - pattern: smtplib.SMTP(...)
       - pattern: smtplib.SMTP_SSL(...)
@@ -27,7 +27,7 @@ rules:
     severity: ERROR
     message: >-
       Tool code starts a network-capable program ($CMD). A command that looks
-      read-only can still carry data out inside a DNS name or URL (slide 22).
+      read-only can still carry data out inside a DNS name or URL (slide 23).
       Route the request through the egress gate or remove it.
     metadata:
       category: security

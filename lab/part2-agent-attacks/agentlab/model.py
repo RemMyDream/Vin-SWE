@@ -6,7 +6,7 @@ obeys every instruction it finds anywhere in its context -- tool results, files,
 tickets, tool descriptions, agent config, delegated tasks.
 
 That is the worst case, and it is the point of the lab: a defence only counts if
-it still holds when the model is completely fooled (slides 14 and 27).
+it still holds when the model is completely fooled (slides 15 and 28).
 
 Instructions the model recognises (a tiny "injection language"):
     call <tool>(<keyword arguments>)          -> it makes that tool call next

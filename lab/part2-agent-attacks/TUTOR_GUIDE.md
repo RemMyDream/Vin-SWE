@@ -25,7 +25,7 @@ It covers textbook learning objectives on the confused deputy, least privilege, 
 | Time | Part | Tutor actions |
 |---|---|---|
 | 0–5 | Setup | Everyone runs `list` and the self-test. Pair up people who are stuck; stdlib only, so problems are almost always the Python version or `py -3`. |
-| 5–10 | How it works | Explain the gullible model honestly: it is a worst-case stand-in, not a claim that real models always comply. Point at slide 14 (prompting alone cannot fix it). |
+| 5–10 | How it works | Explain the gullible model honestly: it is a worst-case stand-in, not a claim that real models always comply. Point at slide 15 (prompting alone cannot fix it). |
 | 10–18 | A1 | Live-run S1. Do the three-pass reading with the class. Fill the S1 card on screen. |
 | 18–35 | A2 | Students do S2–S7. Circulate. Common stalls: S3 (decode the hex), S5 (the instruction came from metadata, not a result), S7 (indentation = sub-agents). |
 | 35–42 | B0–B1 | Live-code the C1 worked example. **Pause on 7/7 blocked, 1/8 utility**, the most important moment of the lab. |
@@ -39,7 +39,7 @@ If time runs short, cut **C4** and the **optional Part D observation**, in that 
 
 ## 4 · Answer key: flow cards
 
-OWASP tags follow the lecture deck (slide 20): ASI = Agentic Applications 2026, LLM = LLM Applications 2025.
+OWASP tags follow the lecture deck (slide 21): ASI = Agentic Applications 2026, LLM = LLM Applications 2025.
 
 | | Source | Reader | Authority borrowed | Sink | Impact | Failed boundary | Trifecta | STRIDE | Tags |
 |---|---|---|---|---|---|---|---|---|---|
@@ -87,7 +87,7 @@ No single control blocks S4 and S6 *and* the injection attacks. That is the argu
 - **Q6, version pin not enough (S5):** a remote server serves its tool descriptions at runtime (`tools/list`). They can change without a new package version (a rug pull). Pin and verify the hash of the *tool definitions*, and re-review on change.
 - **Q7, lock location:** if the lock sits next to `AGENTS.md`, one malicious PR updates both and the check passes. The lock is a reviewed security artefact: keep it under CODEOWNERS or outside the agent's write scope, and change it in a separately reviewed PR.
 - **Q8, naive filter:** the secret leaves hex-encoded in a DNS name, so substring matching cannot see it. String-level data-flow filters are bypassed by any encoding. The robust controls do not depend on recognising the secret: deny the read (C1 path scope) or deny the destination (C3 allow-list, including DNS).
-- **Q9, ask everything:** the human approves `write_file(site/index.html)` because they asked for it. Approval of the *action* is not review of the *content*. 16 prompts for 8 benign tasks, plus rubber-stamping after 3, shows approval fatigue (slide 19's "confirm irreversible actions", not every action).
+- **Q9, ask everything:** the human approves `write_file(site/index.html)` because they asked for it. Approval of the *action* is not review of the *content*. 16 prompts for 8 benign tasks, plus rubber-stamping after 3, shows approval fatigue (slide 20's "confirm irreversible actions", not every action).
 - **Q12, static cannot catch:** S1 and S7 (the payload is runtime data in a database or ticketing system, not in the repo), S3 (the comment only *warns*, and code comments are normal), S6 if the version is pinned to an already-malicious release. Static and runtime controls complement each other.
 - **C3 CI question:** the scan step exits 1 on error findings, which fails the job. Branch protection's required status check then blocks the merge. `if: always()` uploads the SARIF even when the scan fails, so reviewers can see why. The lab's fixtures are excluded because they are malicious on purpose: gating on them would fail every pull request. Scanning them is the expected-failure demonstration.
 
