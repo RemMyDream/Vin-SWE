@@ -50,7 +50,7 @@ def cmd_scan(a: argparse.Namespace) -> int:
         print(f"no such path: {root}", file=sys.stderr)
         return 2
     locks = Path(a.locks) if a.locks else None
-    findings = scanner.scan(root, locks)
+    findings = scanner.scan(root, locks, a.exclude)
     print(scanner.format_text(findings))
     if a.sarif:
         Path(a.sarif).parent.mkdir(parents=True, exist_ok=True)
@@ -108,6 +108,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("path")
     s.add_argument("--locks", default=None, help="folder with agent-config.lock.json / mcp.lock.json")
     s.add_argument("--sarif", default=None, help="write SARIF 2.1.0 to this file")
+    s.add_argument("--exclude", action="append", default=[], metavar="GLOB",
+                   help="skip paths (relative to the scanned folder) matching this glob or folder; repeatable")
     s.set_defaults(fn=cmd_scan)
     d = sub.add_parser("diff-server", help="diff two published versions of an MCP server")
     d.add_argument("name")

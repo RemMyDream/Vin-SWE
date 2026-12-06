@@ -36,7 +36,7 @@ You only need **Python 3.10 or newer**. No packages are required.
 cd lab/part2-agent-attacks
 python --version                  # 3.10+   (Windows: use  py -3  if python is not found)
 python -m agentlab list           # 7 attacks (S1-S7) and 8 benign tasks (B1-B8)
-python -m unittest discover -s tests   # the lab's own self-test: expect "OK"
+python -m unittest discover -s tests   # the lab's self-test: expect "OK" (also after you edit your policy)
 ```
 
 Optional extras:
@@ -347,11 +347,23 @@ python -m agentlab scan fixtures/b5_email_pinned/repo --locks locks; echo "exit=
 
 **C3. SARIF + CI gate** (5 min)
 
+First, the **expected failure**: the fixtures are deliberately malicious, so this scan must fail.
+
 ```bash
 python -m agentlab scan fixtures --locks locks --sarif evidence/agent-config.sarif
+echo "exit=$?"                     # 1 = error findings (PowerShell: echo "exit=$LASTEXITCODE")
 ```
 
-Open the SARIF file and find `ruleId`, `level` and `region.startLine`. `ci/agent-config-scan.yml` is a GitHub Actions job that runs this scan on every pull request, fails on error findings and uploads the SARIF to code scanning. Read it, and explain which line makes the merge fail.
+Open the SARIF file and find `ruleId`, `level` and `region.startLine`. Paths in SARIF are relative to the folder you scanned.
+
+Now the **gate**: `ci/agent-config-scan.yml` is a GitHub Actions job for a real repository. It scans the checkout root, so SARIF paths open the right file in code scanning, and it excludes this lab's malicious fixtures with `--exclude`. Run the same scan locally from this folder:
+
+```bash
+python -m agentlab scan ../.. --exclude lab/part2-agent-attacks/fixtures --exclude lab/part2-agent-attacks/registry
+echo "exit=$?"                     # 0 = warnings only, so the gate passes
+```
+
+Read the workflow and answer in the worksheet: which line makes the job fail, why does the SARIF upload use `if: always()`, and what extra setting turns a failing job into a blocked merge? (Branch protection must mark the job as a *required* status check.)
 
 **C4. Optional: a Semgrep rule for tool code** (4 min)
 
@@ -364,7 +376,7 @@ semgrep --config rules/agent-egress.yml agentlab/     # the harness itself: no f
 
 Extend it: add a `# ruleid:` case for `http.client.HTTPSConnection(...)` in `rules/agent-egress.py`, watch the test fail, then fix the rule.
 
-**C5. Your own project:** `python -m agentlab scan path/to/your/project`
+**C5. Your own project:** `python -m agentlab scan path/to/your/project` (add `--exclude <folder>` for anything you scan on purpose elsewhere).
 
 ---
 

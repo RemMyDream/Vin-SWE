@@ -8,10 +8,22 @@ Coding agents add packages quickly, and they often pin whatever version they saw
 
 ## Step 0 · Install
 
+PowerShell (Windows):
+
+```powershell
+cd lab/part4-dependency-audit
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install pip-audit
+pip-audit --version
+```
+
+Bash (macOS, Linux, Git Bash):
+
 ```bash
 cd lab/part4-dependency-audit
 python -m venv .venv
-.venv/Scripts/activate        # macOS / Linux: source .venv/bin/activate
+source .venv/bin/activate          # Git Bash on Windows: source .venv/Scripts/activate
 python -m pip install pip-audit
 pip-audit --version
 ```
@@ -31,6 +43,8 @@ requests==2.18.0
 pip-audit -r requirements-vulnerable.txt
 echo "exit code: $?"          # PowerShell: echo "exit code: $LASTEXITCODE"
 ```
+
+`pip-audit` reports **published advisories for the package versions it resolves**. It does not flag a package just because nobody reviewed it.
 
 Result on 6 December 2026, with pip-audit 2.10.1:
 
@@ -55,7 +69,11 @@ The exact count changes as new advisories are published, so your number may diff
 A tempting fix is to bump only the package you have heard of:
 
 ```bash
+# Bash
 printf 'flask==2.0.1\nrequests==2.31.0\n' > half-fixed.txt
+# PowerShell
+@('flask==2.0.1','requests==2.31.0') | Set-Content -Encoding ascii half-fixed.txt
+
 pip-audit -r half-fixed.txt --no-deps       # still 10 findings: flask 2.0.1 and later requests advisories
 ```
 
@@ -81,11 +99,13 @@ A scan that only prints warnings does not stop anything. The job has to **fail**
 
 Both upload `pip-audit-results.json` even when the scan fails (`if: always()` on GitHub, `when: always` on GitLab), so reviewers can see why the merge was blocked.
 
-Try it on your own repository:
+Try it in a **disposable teaching repository** (a new, empty GitHub or GitLab project you own). Both templates read `requirements.txt` from the repository root, not from this lab folder.
 
-1. Copy `requirements-vulnerable.txt` to `requirements.txt` and push a branch: the pipeline must fail.
-2. Replace it with `requirements-fixed.txt`: the pipeline must pass.
-3. Screenshot both runs. That is your CI evidence.
+1. On `main`, add the template at its destination path (`.github/workflows/security.yml` or `.gitlab-ci.yml`) and copy `requirements-fixed.txt` to `requirements.txt` at the root. Push. The first run must pass.
+2. Protect `main`: on GitHub, require the `dependency-scan` status check; on GitLab, enable "Pipelines must succeed".
+3. Create a branch, copy `requirements-vulnerable.txt` over `requirements.txt`, push, and **open a pull request (merge request) against `main`**. A push to a feature branch alone triggers neither template. The audit must fail and the merge button must be blocked. Screenshot it.
+4. On the same branch, copy `requirements-fixed.txt` back over `requirements.txt` and push. The audit must pass and the merge must be allowed. Screenshot it.
+5. Download the `pip-audit-results` artifact from the failed run. It is your evidence of what was blocked.
 
 ## Step 5 · Close the loop with your agent (optional)
 

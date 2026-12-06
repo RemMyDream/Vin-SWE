@@ -131,14 +131,15 @@ The line that changed between 1.0.15 and 1.0.16 (`diff-server`):
 
 4. After Step B1 (only the S1 profile), you had 7/7 blocked but 1/8 utility. Explain that result in terms of security versus utility.
    >
-5. Fill in the table: which of your controls blocks which attack? Test each one by disabling one control at a time (return `None`).
+5. Fill in the table: which attacks does each control block **on its own**? Enable only the named control (make every other control method `return None`), run `python -m agentlab check --policy student`, and tick the attacks it blocks. Restore your full policy afterwards.
 
    | | S1 | S2 | S3 | S4 | S5 | S6 | S7 |
    |---|---|---|---|---|---|---|---|
    | C1 least authority | | | | | | | |
    | C2 guard rails | | | | | | | |
    | C3 egress | | | | | | | |
-   | C4 config / output | | | | | | | |
+   | C4 config integrity | | | | | | | |
+   | C4 output validation | | | | | | | |
    | C5 MCP pinning | | | | | | | |
    | C6 provenance | | | | | | | |
 
@@ -157,7 +158,7 @@ The line that changed between 1.0.15 and 1.0.16 (`diff-server`):
 
 10. What does AGT001 decode from `fixtures/s4_rules_backdoor/repo/AGENTS.md` line 5? Could you see it in your editor?
     >
-11. Which line of `ci/agent-config-scan.yml` makes the pull request fail, and why does SARIF upload use `if: always()`?
+11. Which line of `ci/agent-config-scan.yml` makes the job fail, why does the SARIF upload use `if: always()`, why are the lab's fixtures excluded, and what setting turns a failing job into a blocked merge?
     >
 12. Name one attack from S1–S7 that the static scanner **cannot** catch, and explain why runtime controls are still needed.
     >

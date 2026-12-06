@@ -1,6 +1,11 @@
 # Example GitHub Actions job (copy to .github/workflows/ in your own repository).
-# It fails the pull request when agent configuration or MCP files carry error-level
-# findings, and uploads the SARIF report to GitHub code scanning.
+# It scans the repository's agent configuration and MCP files on every pull request,
+# fails on error-level findings, and uploads the SARIF report to GitHub code scanning.
+#
+# The lab's own fixtures are deliberately malicious, so they are excluded here: scanning
+# them is the expected-failure demonstration in Part C, not something to gate merges on.
+# SARIF paths are relative to the scanned folder, which is the checkout root, so code
+# scanning can open the right file and line.
 name: agent-config-scan
 
 on:
@@ -26,15 +31,19 @@ jobs:
       # with your organisation's scanner.
       - name: Scan agent config and MCP files
         working-directory: lab/part2-agent-attacks
-        run: python -m agentlab --no-color scan fixtures --locks locks --sarif agent-config.sarif
+        run: >
+          python -m agentlab --no-color scan "$GITHUB_WORKSPACE"
+          --exclude lab/part2-agent-attacks/fixtures
+          --exclude lab/part2-agent-attacks/registry
+          --sarif "$GITHUB_WORKSPACE/agent-config.sarif"
 
       # Upload even when the scan step failed, so reviewers can see the findings.
       - name: Upload SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: lab/part2-agent-attacks/agent-config.sarif
+          sarif_file: agent-config.sarif
           category: agent-config
 
-      # Make the gate visible: protect main with a required status check on this job
-      # (Settings -> Branches -> Branch protection -> Require status checks).
+      # Make the gate real: in branch protection, mark the "scan" job as a required
+      # status check (Settings -> Branches -> Require status checks to pass).

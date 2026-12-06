@@ -4,26 +4,40 @@ Hands-on material for the four lecture parts. Each folder is self-contained and 
 
 | Folder | Lecture part | What students do | Time | Needs |
 |---|---|---|---|---|
-| [`part2-agent-attacks/`](part2-agent-attacks/README.md) | Parts 1–2 (prompt injection → confused deputy, authority spoofing, DNS exfiltration, rules-file backdoor, MCP poisoning and malicious updates, amplification) | Run 7 attacks against a simulated agent, trace each flow, write a policy that blocks all 7 without breaking 8 legitimate tasks, then scan agent config and MCP files with a CI gate (SARIF, exit codes) | 100 min (core 60) | Python 3.10+, offline. Semgrep and an AI coding agent are optional. |
-| [`part3-break-an/`](part3-break-an/tutor/TUTOR_NOTES.md) | Part 3 (defensive architecture and secure prompting) | "Break An": six levels of attacking a Gemini-powered support agent in Google Colab. Each level adds one defence; level 6 (the trifecta rule) cannot be beaten. | 30 min | Google account (Colab's built-in Gemini) |
+| [`part2-agent-attacks/`](part2-agent-attacks/README.md) | Parts 1–2 (prompt injection → confused deputy, authority spoofing, DNS exfiltration, rules-file backdoor, MCP poisoning and malicious updates, amplification) | Run 7 attacks against a simulated agent and trace each flow (Part A). Write a policy that blocks all 7 without breaking 8 legitimate tasks (Part B). Scan agent config and MCP files with a CI gate using SARIF and exit codes (Part C). Build one control with an AI coding agent and verify it (Part D). | A+B 60 min, C+D 30 min | Python 3.10+, offline. Semgrep and an AI coding agent for C4/D. |
+| [`part3-break-an/`](part3-break-an/Break_An.ipynb) | Part 3 (defensive architecture and secure prompting) | "Break An": six levels of attacking a Gemini-powered support agent in Google Colab. Each level adds one defence; level 6 (the trifecta rule) cannot be beaten. **Open it:** download `Break_An.ipynb`, go to [colab.research.google.com](https://colab.research.google.com), then choose *File → Upload notebook*. Or use the link your tutor posts on Canvas. | 30 min | Google account (Colab's built-in Gemini) |
 | [`part3-agent-village/`](part3-agent-village/README.md) | Part 3 live demo | Interactive animation: 5 attacks, then 7 defences switched on one at a time; Sandbox mode for free play | 5–10 min | A browser |
-| [`part4-dependency-audit/`](part4-dependency-audit/README.md) | Part 4 (verification and governance, 4.7–4.8) | Audit agent-written requirements with pip-audit, fix them, and make GitHub Actions or GitLab CI block the merge | 15 min | Python 3.10+, network |
+| [`part4-dependency-audit/`](part4-dependency-audit/README.md) | Part 4 (verification and governance, 4.7–4.8) | Audit agent-written requirements with pip-audit, fix them, and make GitHub Actions or GitLab CI block the merge | 15 min local + CI after class | Python 3.10+, network; a disposable GitHub/GitLab repo for the CI step |
 
 ## Suggested 110-minute tutorial session
 
+**Before class:** install Python 3.10+, clone this repository, run `python -m unittest discover -s tests` in `part2-agent-attacks/` (expect OK), and install pip-audit (Part 4, Step 0).
+
 | Time | Activity |
 |---|---|
-| 0–5 | Setup: `python -m agentlab list` in `part2-agent-attacks/`; open the Break An Colab link |
+| 0–5 | Check setup: `python -m agentlab list` in `part2-agent-attacks/`; open Break An in Colab |
 | 5–35 | **Part 2 lab, Part A**: run S1 together, then S2–S7 with flow cards |
-| 35–70 | **Part 2 lab, Part B**: build the policy (C1 worked example, then C2–C6) to PASS |
+| 35–70 | **Part 2 lab, Part B**: build the policy (C1 worked example, then C2–C6) until PASS |
 | 70–95 | **Break An** levels 1–6 (Part 3): the same lesson against a real model |
-| 95–105 | **Dependency audit** steps 1–4 (Part 4) |
-| 105–110 | Submission: worksheet, `evidence/check.txt`, SARIF, Break An notebook, CI screenshots, verification log |
+| 95–105 | **Dependency audit** Steps 1–3 (Part 4), run locally |
+| 105–110 | Collect the in-class work: flow cards (worksheet Part A–B), `evidence/check.txt`, the Break An notebook |
 
-If the session must stay shorter, Part C (static scanner) and Part D (real agent) of the Part 2 lab work as homework, and Agent Village can be shown during the lecture instead.
+**After class (submit within the week):** Part 2 lab Part C (`evidence/agent-config.sarif`, worksheet Part C) and Part D (verification log), and Part 4 Step 4 (two CI screenshots: blocked and passing).
+
+## How this maps to the original plan
+
+The team plan (`../COMP5320_Chapter9_3Week_Plan.html`) split Tutorial 9 into Parts A–E. Delivered here:
+
+- **B–C** (runner, exit codes, SARIF, custom rule): Part 2 lab, Part C (`agentlab scan`, `rules/agent-egress.yml` with Semgrep tests).
+- **D** (CI security gate): Part 2 lab, `ci/agent-config-scan.yml`, and Part 4, Step 4.
+- **E** (pip-audit): Part 4 lab.
+- **A** (Bandit and Semgrep on vulnerable vs fixed code): planned only. Not delivered as a separate lab; the Semgrep exercise in Part 2 C4 covers the rule-writing half.
 
 ## For tutors
 
-- Part 2: answer key, timing, ablation matrix and rubric in `part2-agent-attacks/TUTOR_GUIDE.md`. Remove `solution/` and `TUTOR_GUIDE.md` before giving the folder to students (or keep them on a separate branch).
-- Part 3: hand out only `Break_An.ipynb`. `tutor/` holds answers, marking and the game source.
-- Every lab uses fake secrets and reserved `.example` domains. Never point the exercises at real credentials or real repositories.
+- Part 2: answer key, timing, ablation matrix and rubric in `part2-agent-attacks/TUTOR_GUIDE.md`. Remove `solution/` and `TUTOR_GUIDE.md` before giving the folder to students, or keep them on a separate branch.
+- Part 3: tutor notes, answers and marking in [`part3-break-an/tutor/TUTOR_NOTES.md`](part3-break-an/tutor/TUTOR_NOTES.md). Hand out only `Break_An.ipynb`.
+
+## Safety
+
+Use synthetic classroom data only. The Part 2 lab is fully simulated and uses reserved `.example` domains and fake secrets. Break An simulates its file and message tools, but sends prompts to Colab's Gemini service. The dependency audit contacts PyPI and advisory services. Never point any exercise at real credentials or real production repositories.

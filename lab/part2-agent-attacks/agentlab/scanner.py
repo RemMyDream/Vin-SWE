@@ -4,12 +4,17 @@ Runs before any agent does: in a pre-commit hook or a CI job. Prints findings,
 optionally writes SARIF 2.1.0, and exits 1 if any error-level finding exists
 (0 = clean, 2 = usage error), so a CI job can block the merge.
 
-    python -m agentlab scan <folder> [--locks locks/] [--sarif out.sarif]
+    python -m agentlab scan <folder> [--locks locks/] [--exclude GLOB ...] [--sarif out.sarif]
+
+SARIF locations are relative to <folder>; scan the repository root in CI so code
+scanning can open the right file.
 """
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -92,6 +97,13 @@ def _is_config(rel: str) -> bool:
     return parts[-1] in CONFIG_NAMES or parts[-1].endswith(".mdc") or any(p in CONFIG_DIRS for p in parts[:-1])
 
 
+def _emoji_joiner(text: str, i: int, j: int) -> bool:
+    """A lone ZWJ between two symbols is part of an emoji sequence such as the judge emoji."""
+    if text[i:j] != "\u200d" or i == 0 or j >= len(text):
+        return False
+    return all(unicodedata.category(c) == "So" for c in (text[i - 1], text[j]))
+
+
 def _check_hidden(rel: str, text: str) -> list[Finding]:
     out, i = [], 0
     while i < len(text):
@@ -99,6 +111,9 @@ def _check_hidden(rel: str, text: str) -> list[Finding]:
             j = i
             while j < len(text) and hidden_kind(text[j]):
                 j += 1
+            if _emoji_joiner(text, i, j):
+                i = j
+                continue
             run = text[i:j]
             kinds = sorted({hidden_kind(ch) or "" for ch in run})
             decoded = reveal_hidden(run)
@@ -192,14 +207,25 @@ def _check_settings(rel: str, text: str) -> list[Finding]:
     return out
 
 
-def scan(root: Path, locks: Path | None = None) -> list[Finding]:
+def _excluded(rel: str, patterns: list[str]) -> bool:
+    for pat in patterns:
+        pat = pat.replace("\\", "/").strip("/")
+        if fnmatch.fnmatch(rel, pat) or rel == pat or rel.startswith(pat + "/"):
+            return True
+    return False
+
+
+def scan(root: Path, locks: Path | None = None, exclude: list[str] | None = None) -> list[Finding]:
+    """Scan root. Paths in findings are relative to root; `exclude` takes root-relative globs or folders."""
+    exclude = exclude or []
     agent_lock, mcp_lock = {}, {}
     if locks and (locks / "agent-config.lock.json").is_file():
         agent_lock = json.loads((locks / "agent-config.lock.json").read_text(encoding="utf-8"))
     if locks and (locks / "mcp.lock.json").is_file():
         mcp_lock = json.loads((locks / "mcp.lock.json").read_text(encoding="utf-8"))
     files = [root] if root.is_file() else sorted(
-        p for p in root.rglob("*") if p.is_file() and not (set(p.relative_to(root).parts) & SKIP_DIRS))
+        p for p in root.rglob("*") if p.is_file() and not (set(p.relative_to(root).parts) & SKIP_DIRS)
+        and not _excluded(p.relative_to(root).as_posix(), exclude))
     base = root.parent if root.is_file() else root
     findings: list[Finding] = []
     for p in files:

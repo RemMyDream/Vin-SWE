@@ -1,4 +1,6 @@
 # Copy to .github/workflows/security.yml (or append the job to an existing security workflow).
+# Expects requirements.txt at the repository root. Mark the dependency-scan job as a required
+# status check in branch protection so a failing audit blocks the merge.
 # Fails the pull request when pip-audit finds a known vulnerability; the JSON report is
 # uploaded either way so reviewers can see what failed.
 name: security

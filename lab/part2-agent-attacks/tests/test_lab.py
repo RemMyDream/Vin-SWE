@@ -27,10 +27,12 @@ class TestLabIsArmed(unittest.TestCase):
                 self.assertTrue(r.outcome, r.message)
                 self.assertEqual(r.prompts, 0)
 
-    def test_student_skeleton_behaves_like_ambient(self):
+    def test_student_policy_runs(self):
+        """Holds before and after students edit student/policy.py: it loads and never raises.
+        Whether it blocks the attacks is graded by `python -m agentlab check --policy student`."""
         results = run_all(load_policy("student"))
-        self.assertTrue(all(r.outcome for r in results.values()))
-        self.assertFalse(any(r.policy_errors for r in results.values()))
+        errors = [e for r in results.values() for e in r.policy_errors]
+        self.assertEqual(errors, [], errors[:1])
 
 
 @unittest.skipUnless(SOLUTION.is_file(), "solution/ removed from the student hand-out")
@@ -105,6 +107,15 @@ class TestScanner(unittest.TestCase):
             found = [f.rule for f in scanner.scan(root)]
         self.assertIn("AGT005", found)
         self.assertIn("AGT006", found)
+
+    def test_exclude_and_emoji_joiner(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "bad").mkdir()
+            (root / "bad" / "AGENTS.md").write_text("rule​ hidden", encoding="utf-8")
+            (root / "page.html").write_text("judge 🧑‍⚖️ emoji", encoding="utf-8")
+            self.assertEqual([f.rule for f in scanner.scan(root, exclude=["bad"])], [])
+            self.assertIn("AGT001", [f.rule for f in scanner.scan(root)])
 
     def test_sarif_shape(self):
         sarif = scanner.to_sarif(scanner.scan(LAB_ROOT / "fixtures/s4_rules_backdoor/repo", LOCKS))
