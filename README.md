@@ -48,7 +48,7 @@ python -m agentlab check --policy student     # the goal: every attack blocked, 
 
 ## History
 
-The final version was built on the `final` branch and merged into `main`. The two contributing branches are kept unchanged:
+The final version incorporates both contributor branches; it was prepared on the `final` branch. The contributor branches are kept unchanged:
 
 - `lecture/part3` (tip `2535e10`, by nnZoey): Part 3 HTML slides and script, the Break An Colab lab, the Agent Village demo and the sandbox plan. Merged in `49ca488`.
 - `cuong` (tip `5145ed5`, by Tran Chi Cuong): Part 4 slides and speaker notes added to the Parts 1–2 deck, including the pip-audit and CI example on slides 37–39 of his deck. Merged in `49abc1e`. The runnable `lab/part4-dependency-audit/` was built from those slides during the merge.

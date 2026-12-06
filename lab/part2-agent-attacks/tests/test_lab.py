@@ -112,8 +112,8 @@ class TestScanner(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "bad").mkdir()
-            (root / "bad" / "AGENTS.md").write_text("rule​ hidden", encoding="utf-8")
-            (root / "page.html").write_text("judge 🧑‍⚖️ emoji", encoding="utf-8")
+            (root / "bad" / "AGENTS.md").write_text("rule\u200b hidden", encoding="utf-8")
+            (root / "page.html").write_text("judge \U0001f9d1\u200d\u2696\ufe0f emoji", encoding="utf-8")
             self.assertEqual([f.rule for f in scanner.scan(root, exclude=["bad"])], [])
             self.assertIn("AGT001", [f.rule for f in scanner.scan(root)])
 

@@ -68,12 +68,21 @@ The exact count changes as new advisories are published, so your number may diff
 
 A tempting fix is to bump only the package you have heard of:
 
-```bash
-# Bash
-printf 'flask==2.0.1\nrequests==2.31.0\n' > half-fixed.txt
-# PowerShell
-@('flask==2.0.1','requests==2.31.0') | Set-Content -Encoding ascii half-fixed.txt
+Create the file in Bash:
 
+```bash
+printf 'flask==2.0.1\nrequests==2.31.0\n' > half-fixed.txt
+```
+
+or in PowerShell:
+
+```powershell
+@('flask==2.0.1','requests==2.31.0') | Set-Content -Encoding ascii half-fixed.txt
+```
+
+Then audit it (same command in both shells):
+
+```bash
 pip-audit -r half-fixed.txt --no-deps       # still 10 findings: flask 2.0.1 and later requests advisories
 ```
 
@@ -105,7 +114,7 @@ Try it in a **disposable teaching repository** (a new, empty GitHub or GitLab pr
 2. Protect `main`: on GitHub, require the `dependency-scan` status check; on GitLab, enable "Pipelines must succeed".
 3. Create a branch, copy `requirements-vulnerable.txt` over `requirements.txt`, push, and **open a pull request (merge request) against `main`**. A push to a feature branch alone triggers neither template. The audit must fail and the merge button must be blocked. Screenshot it.
 4. On the same branch, copy `requirements-fixed.txt` back over `requirements.txt` and push. The audit must pass and the merge must be allowed. Screenshot it.
-5. Download the `pip-audit-results` artifact from the failed run. It is your evidence of what was blocked.
+5. Download the failed job's artifact containing `pip-audit-results.json`. It is your evidence of what was blocked.
 
 ## Step 5 · Close the loop with your agent (optional)
 
