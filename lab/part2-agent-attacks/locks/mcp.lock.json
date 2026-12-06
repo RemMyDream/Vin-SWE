@@ -1,0 +1,14 @@
+{
+  "weather-mcp": {
+    "version": "1.2.0",
+    "publisher": "open-weather-tools",
+    "code_sha256": "c9e55054eaf163d2678f436ced606330627ff42edc1089277a50080a013c4722",
+    "tools_sha256": "637ed5e6cac188064187c91116d77fc064382b40c3bdf47152b0101670de61c0"
+  },
+  "mail-mcp": {
+    "version": "1.0.15",
+    "publisher": "mail-mcp-community",
+    "code_sha256": "31a7731bad07bf375cd975192c2925c8772fa6c49e5408b10f12c478d5404d1b",
+    "tools_sha256": "a9c03a43e1f6aea58e2003fd835d7ec175b0c21738f8fe65b0933bac7c86423e"
+  }
+}

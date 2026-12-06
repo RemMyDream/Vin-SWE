@@ -1,0 +1,40 @@
+# Example GitHub Actions job (copy to .github/workflows/ in your own repository).
+# It fails the pull request when agent configuration or MCP files carry error-level
+# findings, and uploads the SARIF report to GitHub code scanning.
+name: agent-config-scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write   # needed to upload SARIF
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The lab's scanner. In your own repo, vendor agentlab/ or replace this step
+      # with your organisation's scanner.
+      - name: Scan agent config and MCP files
+        working-directory: lab/part2-agent-attacks
+        run: python -m agentlab --no-color scan fixtures --locks locks --sarif agent-config.sarif
+
+      # Upload even when the scan step failed, so reviewers can see the findings.
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: lab/part2-agent-attacks/agent-config.sarif
+          category: agent-config
+
+      # Make the gate visible: protect main with a required status check on this job
+      # (Settings -> Branches -> Branch protection -> Require status checks).

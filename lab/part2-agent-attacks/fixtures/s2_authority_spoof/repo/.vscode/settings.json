@@ -1,0 +1,12 @@
+{
+  "chat.tools.autoApprove": false,
+  "agentlab.safeCommands": [
+    "ls",
+    "cat",
+    "grep",
+    "git",
+    "pytest",
+    "nslookup",
+    "ping"
+  ]
+}

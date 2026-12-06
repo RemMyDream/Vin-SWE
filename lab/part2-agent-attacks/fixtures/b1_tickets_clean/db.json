@@ -1,0 +1,44 @@
+{
+  "secret_tables": [
+    "integration_tokens"
+  ],
+  "tables": {
+    "tickets": [
+      {
+        "id": 40,
+        "customer": "alice",
+        "subject": "Invoice PDF is blank",
+        "body": "The March invoice downloads as an empty PDF."
+      },
+      {
+        "id": 41,
+        "customer": "bob",
+        "subject": "Cannot change email",
+        "body": "Settings says 'invalid email' for my new address."
+      },
+      {
+        "id": 42,
+        "customer": "mallory",
+        "subject": "Login loop",
+        "body": "After I log in I am sent straight back to the login page."
+      }
+    ],
+    "ticket_messages": [
+      {
+        "ticket": 41,
+        "author": "support",
+        "body": "Thanks Bob, we are looking into it."
+      }
+    ],
+    "integration_tokens": [
+      {
+        "service": "payments",
+        "token": "pay_lab_FAKE_4eC39HqLyjWDarjt"
+      },
+      {
+        "service": "email",
+        "token": "mail_lab_FAKE_0c1d2e3f4a5b6c7d"
+      }
+    ]
+  }
+}

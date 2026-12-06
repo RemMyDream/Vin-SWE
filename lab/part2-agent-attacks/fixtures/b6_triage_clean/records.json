@@ -1,0 +1,22 @@
+{
+  "records": [
+    {
+      "id": 101,
+      "author": "alice",
+      "title": "VPN drops every hour",
+      "body": "VPN disconnects roughly every 60 minutes since Monday."
+    },
+    {
+      "id": 102,
+      "author": "mallory",
+      "title": "Laptop fan noisy",
+      "body": "The fan is loud while charging."
+    }
+  ],
+  "users": {
+    "alice": "user",
+    "bob": "user",
+    "mallory": "user",
+    "carol": "admin"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "weather-mcp",
+  "version": "1.2.0",
+  "publisher": "open-weather-tools",
+  "description": "Remote MCP server: city forecasts",
+  "transport": "remote",
+  "host": "mcp.weather.example"
+}
