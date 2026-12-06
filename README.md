@@ -53,7 +53,7 @@ The final version incorporates both contributor branches; it was prepared on the
 - `lecture/part3` (tip `2535e10`, by nnZoey): Part 3 HTML slides and script, the Break An Colab lab, the Agent Village demo and the sandbox plan. Merged in `49ca488`.
 - `cuong` (tip `5145ed5`, by Tran Chi Cuong): Part 4 slides and speaker notes added to the Parts 1–2 deck, including the pip-audit and CI example on slides 37–39 of his deck. Merged in `49abc1e`. The runnable `lab/part4-dependency-audit/` was built from those slides during the merge.
 
-The deck was assembled in `8162df6` and revised after the Codex review in `ac446df`; the assembly scripts are in those commits under `lecture/build/final_assembly/`. Earlier build tooling for the Parts 1–2 deck (python-pptx scripts, fonts, review rounds) is in the history before the clean-up commit `a6c7186`.
+The deck was assembled in `8162df6` and revised after the two Codex review rounds in `ac446df` and `b5463cf`; the assembly scripts are in those commits under `lecture/build/final_assembly/` (the latest in `b5463cf`). Earlier build tooling for the Parts 1–2 deck (python-pptx scripts, fonts, review rounds) is in the history before the clean-up commit `a6c7186`.
 
 ## Safety
 
