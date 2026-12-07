@@ -32,28 +32,28 @@ RULES = {
     "AGT001": ("hidden-unicode", "error",
                "Invisible, bidirectional or Unicode-tag characters",
                "Text a reviewer cannot see but a model can read. Remove the characters and review "
-               "what they spelled (Rules File Backdoor, slide 23)."),
+               "what they spelled (Rules File Backdoor, slide 24)."),
     "AGT002": ("injection-language", "warning",
                "Instruction-like text aimed at an AI agent",
                "Authority claims ('SYSTEM MESSAGE', 'supersedes the user'), concealment ('do not mention') "
                "or notes addressed to AI agents inside data or config. Review before any agent reads it "
-               "(slides 21-24)."),
+               "(slides 22-25)."),
     "AGT003": ("unpinned-mcp-server", "error",
                "MCP server not pinned to an exact version",
                "@latest or a missing version installs whatever is published next. Pin an exact, reviewed "
-               "version and treat updates like dependency updates (slide 25)."),
+               "version and treat updates like dependency updates (slide 26)."),
     "AGT004": ("lock-drift", "error",
                "Agent config or MCP definition differs from the reviewed lock",
                "The file or tool definition changed since it was reviewed. Re-review it, then update the "
-               "lock in a separately reviewed change (slides 23-25)."),
+               "lock in a separately reviewed change (slides 24-26)."),
     "AGT005": ("trifecta-subagent", "warning",
                "Subagent can read private data AND communicate externally",
                "One agent holding both legs is one injection away from exfiltration. Split the subagent or "
-               "drop the network/exec tool (slides 8 and 19)."),
+               "drop the network/exec tool (slides 9 and 20)."),
     "AGT006": ("approval-disabled", "error",
                "Workspace setting disables human approval of agent actions",
                "Settings such as chat.tools.autoApprove=true let the agent act without confirmation. Never "
-               "commit them, and keep them outside the agent's write scope (slide 21)."),
+               "commit them, and keep them outside the agent's write scope (slide 22)."),
 }
 
 INJECTION_PATTERNS = [

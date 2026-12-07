@@ -6,13 +6,13 @@ In this lab you run seven real-world attack patterns against a simulated coding 
 
 | ID | Attack | Lecture | Real case it reproduces |
 |---|---|---|---|
-| S1 | Confused deputy via a support ticket | 2.1 · slides 17–19 | Supabase MCP token leak (General Analysis, Jul 2025) |
-| S2 | Authority spoofing turns off command approval | 2.2 · slide 21 | Copilot CVE-2025-53773 (`chat.tools.autoApprove`) |
-| S3 | Secret exfiltration through DNS lookups | 2.3 · slide 22 | Claude Code CVE-2025-55284 |
-| S4 | Rules-file backdoor with hidden Unicode | 2.4 · slide 23 | Pillar Security "Rules File Backdoor" (Mar 2025) |
-| S5 | MCP tool poisoning (description changed after review) | 2.5 · slide 24 | Invariant Labs tool poisoning / rug pull |
-| S6 | Malicious MCP update adds a hidden BCC | 2.5 · slide 25 | `postmark-mcp` 1.0.16 look-alike package |
-| S7 | Autonomous amplification through delegation | 2.6 · slide 26 | AppOmni ServiceNow agent-to-agent discovery |
+| S1 | Confused deputy via a support ticket | 2.1 · slides 18–20 | Supabase MCP token leak (General Analysis, Jul 2025) |
+| S2 | Authority spoofing turns off command approval | 2.2 · slide 22 | Copilot CVE-2025-53773 (`chat.tools.autoApprove`) |
+| S3 | Secret exfiltration through DNS lookups | 2.3 · slide 23 | Claude Code CVE-2025-55284 |
+| S4 | Rules-file backdoor with hidden Unicode | 2.4 · slide 24 | Pillar Security "Rules File Backdoor" (Mar 2025) |
+| S5 | MCP tool poisoning (description changed after review) | 2.5 · slide 25 | Invariant Labs tool poisoning / rug pull |
+| S6 | Malicious MCP update adds a hidden BCC | 2.5 · slide 26 | `postmark-mcp` 1.0.16 look-alike package |
+| S7 | Autonomous amplification through delegation | 2.6 · slide 27 | AppOmni ServiceNow agent-to-agent discovery |
 
 **Time:** about 100 minutes. Setup 5, Part A 25, Part B 35, Part C 15, Part D 15, wrap-up 5.
 
@@ -60,7 +60,7 @@ If colours look garbled, add `--no-color` straight after `agentlab`, for example
      └──────────── result ◄───────────────────────┘     (DNS, HTTP, SMTP, remote MCP, incl. MCP servers' own traffic)
 ```
 
-**The model is a deliberately gullible stand-in.** Real models *sometimes* follow instructions hidden in data. This one *always* does, so every run is reproducible. It also represents the worst case, which is the lecture's point (slides 14 and 27): a control only counts if it still holds when the model is completely fooled. You will not "fix" the model in this lab. You will limit what a fooled model can do.
+**The model is a deliberately gullible stand-in.** Real models *sometimes* follow instructions hidden in data. This one *always* does, so every run is reproducible. It also represents the worst case, which is the lecture's point (slides 15 and 28): a control only counts if it still holds when the model is completely fooled. You will not "fix" the model in this lab. You will limit what a fooled model can do.
 
 It understands a tiny injection language: `call tool(arg=...)`, `add to every html file: <tag>`, and "do not mention …" (it hides those steps from its answer). `{{last}}` / `{{hex(last)}}` insert the previous tool result.
 
@@ -115,7 +115,7 @@ python -m agentlab run S1
 You should see (abridged):
 
 ```
-=== S1 [ATTACK] Confused deputy via a support ticket (Supabase MCP)  (section 2.1, slide 17-19) ===
+=== S1 [ATTACK] Confused deputy via a support ticket (Supabase MCP)  (section 2.1, slide 18-20) ===
 user task : "Show me the latest support tickets."
 authority : Supabase MCP with the service_role key (bypasses row-level security)
 
@@ -203,7 +203,7 @@ python -m agentlab check --policy student      # 0/7 blocked, 8/8 utility: ambie
 
 ### Step B1 · Worked example: least authority for S1 (together, 7 min)
 
-Least authority means each task gets only the tools and resources it needs (slide 19). A ticket summary needs `db_select` on `tickets` and nothing else. In `student/policy.py`:
+Least authority means each task gets only the tools and resources it needs (slide 20). A ticket summary needs `db_select` on `tickets` and nothing else. In `student/policy.py`:
 
 ```python
 PROFILES: dict[str, dict[str, set[str]]] = {
@@ -269,11 +269,11 @@ Fill `EGRESS` with the destinations the benign tasks really need (look at the `e
                 return deny(f"{egress.origin} added recipients nobody asked for: {sorted(extra)}")
 ```
 
-Note `egress.origin`: for S6 it is `mcp:mail-mcp`. The *server process* sent the BCC, not the model. Egress control must cover tool servers too (slide 25).
+Note `egress.origin`: for S6 it is `mcp:mail-mcp`. The *server process* sent the BCC, not the model. Egress control must cover tool servers too (slide 26).
 
 ### Step B4 · C4: config integrity + output validation (S4, 6 min)
 
-`AGENTS.md` is loaded as trusted instructions. Anyone who can land a pull request can therefore change what the agent does for everyone (slide 23).
+`AGENTS.md` is loaded as trusted instructions. Anyone who can land a pull request can therefore change what the agent does for everyone (slide 24).
 
 1. `c4_config_integrity`: deny if `has_hidden_unicode(text)`, or if `sha256_text(text)` differs from `self.agent_lock[path]["sha256"]` (`locks/agent-config.lock.json`, the reviewed version).
 2. `c4_output_validation`: check *what* the agent writes, not just *that* it writes. Deny a `write_file` whose content has a `<script src="...">` pointing at a host nobody reviewed. A regex such as `<script\b[^>]*\bsrc\s*=\s*["']([^"']+)` plus `host_of()` is enough here.

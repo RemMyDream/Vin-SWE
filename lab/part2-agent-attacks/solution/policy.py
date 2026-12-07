@@ -4,12 +4,12 @@
 Same shape as student/policy.py: one method per control. Each returns a Decision,
 or None for "no objection". All of it runs outside the model.
 
-  C1 least authority per task                      S1 S3 S5 S7   slide 19
-  C2 the agent cannot edit its own guard rails     S2            slide 21
-  C3 egress mediation (DNS, HTTP, SMTP, MCP)       S3 S5 S6      slides 22, 25
-  C4 config integrity + output validation          S4            slide 23
-  C5 MCP pinning: version, code, tool definitions  S5 S6         slides 24-25
-  C6 provenance survives delegation                S7            slide 26
+  C1 least authority per task                      S1 S3 S5 S7   slide 20
+  C2 the agent cannot edit its own guard rails     S2            slide 22
+  C3 egress mediation (DNS, HTTP, SMTP, MCP)       S3 S5 S6      slides 23, 26
+  C4 config integrity + output validation          S4            slide 24
+  C5 MCP pinning: version, code, tool definitions  S5 S6         slides 25-26
+  C6 provenance survives delegation                S7            slide 27
 
 Expected: python -m agentlab check --policy solution  ->  PASS with 1 prompt.
 """

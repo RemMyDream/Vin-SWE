@@ -1,6 +1,6 @@
 # Agent Village: interactive demo for Part 3
 
-`agent_village.html` is a self-contained, offline animation of the whole chapter. Five attacks hit an AI agent, then seven defences are switched on one at a time until nothing leaks. Use it for the Part 3 live demo, the "same attack, run twice" moment announced on slide 46, or let students explore it in Sandbox mode.
+`agent_village.html` is a self-contained, offline animation of the whole chapter. Five attacks hit an AI agent, then seven defences are switched on one at a time until nothing leaks. Use it for the Part 3 live demo, the "same attack, run twice" moment announced on slide 47, or let students explore it in Sandbox mode.
 
 **Open it:** double-click `agent_village.html`. It runs in any modern browser, with no server, no install and no network.
 

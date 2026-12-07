@@ -1,6 +1,6 @@
 # Lab 4: Dependency Auditing for Agent-Written Code
 
-**For Part 4 of the lecture (4.7–4.8, slides 56–58): verify what an agent adds to your dependencies, locally and in CI.**
+**For Part 4 of the lecture (4.7–4.8, slides 57–59): verify what an agent adds to your dependencies, locally and in CI.**
 
 Coding agents add packages quickly, and they often pin whatever version they saw most often in their training data. That is usually an old one. In this lab you audit a requirements file such an agent might produce, fix it, and then make CI block the merge whenever a known-vulnerable dependency comes back.
 
@@ -122,4 +122,4 @@ Ask your coding agent: *"Add an HTTP client and a web framework to requirements.
 
 ## What pip-audit does not do
 
-It finds **published** advisories for **known** package versions. It does not detect a malicious package that nobody has reported yet, such as the `postmark-mcp` case in Part 2 (slide 25), and it does not review your own code. That is SAST's job (Bandit, Semgrep). Use all three.
+It finds **published** advisories for **known** package versions. It does not detect a malicious package that nobody has reported yet, such as the `postmark-mcp` case in Part 2 (slide 26), and it does not review your own code. That is SAST's job (Bandit, Semgrep). Use all three.
