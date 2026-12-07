@@ -72,7 +72,7 @@ A leak counts only if An really read the secret file, and the code is random, so
 `source/an_game.py` is the game, and `source/make_notebook.py` builds the notebook from it:
 
 ```sh
-python -X utf8 tutor/source/make_notebook.py Break_An.ipynb      # run from the lab/part3-break-an folder
+python -X utf8 tutor/source/make_notebook.py Break_An.ipynb      # run from lab/source/part3-break-an (the integrated lab embeds this game: rebuild with lab/source/build_notebook.py)
 ```
 
 The setup picks the first model whose name contains `lite` (`LITE`), and keeps the first other model as `STRONG` for the hard-mode cell. To try another model, run `MODEL = "google/<name>"` in any cell. `from google.colab import ai; ai.list_models()` lists the names.

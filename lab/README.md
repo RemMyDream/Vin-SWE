@@ -1,45 +1,62 @@
-# Labs: Security of Agentic AI Coding Tools
+# Chapter 9 Lab · Can An ship?
 
-Hands-on material for the four lecture parts. Each folder is self-contained and has its own tutorial.
+One lab, one notebook, one story that runs alongside the four lecture parts. **An** is Acme's AI coding agent. Students watch An get fooled, trace exactly how, write the rules that hold even when An *is* fooled, test those rules against a real model, and finally decide whether An's next release can ship. Each section hands its evidence to the next; the last cell turns all of it into a **SHIP / HOLD** verdict.
 
-| Folder | Lecture part | What students do | Time | Needs |
-|---|---|---|---|---|
-| [`part1-prompt-injection/`](part1-prompt-injection/README.md) | Part 1 (slides 1–16: Intro Quiz, permissions, threat modelling, Issue #247 indirect prompt injection) | Run the 10-question Wayground Intro/Review Quiz, compare an unsafe toy agent against a least-privilege allowlist in an offline notebook, and inspect optional sandboxed Issue #247 fixtures. | 15–20 min (or 3 min poll + notebook) | Python 3.10+, Jupyter / VS Code / Colab, offline. |
-| [`part2-agent-attacks/`](part2-agent-attacks/README.md) | Parts 1–2 (prompt injection → confused deputy, authority spoofing, DNS exfiltration, rules-file backdoor, MCP poisoning and malicious updates, amplification) | Run 7 attacks against a simulated agent and trace each flow (Part A). Write a policy that blocks all 7 without breaking 8 legitimate tasks (Part B). Scan agent config and MCP files with a CI gate using SARIF and exit codes (Part C). Build one control with an AI coding agent and verify it (Part D). | A+B 60 min, C+D 30 min | Python 3.10+, offline. Semgrep and an AI coding agent for C4/D. |
-| [`part3-break-an/`](part3-break-an/Break_An.ipynb) | Part 3 (defensive architecture and secure prompting) | "Break An": six levels of attacking a Gemini-powered support agent in Google Colab. Each level adds one defence; level 6 (the trifecta rule) cannot be beaten. **Open it:** download `Break_An.ipynb`, go to [colab.research.google.com](https://colab.research.google.com), then choose *File → Upload notebook*. Or use the link your tutor posts on Canvas. | 30 min | Google account (Colab's built-in Gemini) |
-| [`part3-agent-village/`](part3-agent-village/README.md) | Part 3 live demo | Interactive animation: 5 attacks, then 7 defences switched on one at a time; Sandbox mode for free play | 5–10 min | A browser |
-| [`part4-dependency-audit/`](part4-dependency-audit/README.md) | Part 4 (verification and governance, 4.7–4.8) | Audit agent-written requirements with pip-audit, fix them, and make GitHub Actions or GitLab CI block the merge | 15 min local + CI after class | Python 3.10+, network; a disposable GitHub/GitLab repo for the CI step |
+```
+lab/
+├── Chapter9_Lab.ipynb          ← students: the only file they need (Colab or Jupyter, Python 3.10+)
+├── Lab_Mentor_Guide.pptx       ← mentors: the lab slides from the session deck, notes = timing, answers, fixes
+├── mentor/                     ← mentors only: solution notebook, answer keys, quiz, live-demo fixtures, Agent Village
+└── source/                     ← maintainers: the original part labs the notebook is built from
+```
 
-## Suggested 110-minute tutorial session
+## How the session flows
 
-**Before class:** install Python 3.10+, clone this repository, run `python -m unittest discover -s tests` in `part2-agent-attacks/` (expect OK), and install pip-audit (Part 4, Step 0).
+The lecture deck (`../lecture/COMP5320_Agentic_Security.pptx`) and the notebook share one timeline. Each lecture part ends with a **Lab** slide that sends students into the matching notebook section.
 
-| Time | Activity |
+| Lecture | Lab slides | Notebook | What students do | Evidence carried forward | Time |
+|---|---|---|---|---|---|
+| Opening (slides 1–4) | 4 · session map | **Setup** | open the notebook, run Setup | lab unpacked | during the opening |
+| Part 1 · Foundations (5–17) | 18–19 | **Section 1** · An reads Issue #247 | unsafe vs guarded toy agent, first flow card, scenario edits | the flow-card method | 15 min |
+| Part 2 · Attacks (20–31) | 32–33 | **Section 2** · Seven ways to borrow An's authority | replay S1–S7 in the harness, read traces, flow cards | baseline 0/7 blocked, 8/8 jobs | 25 min |
+| Part 3 · Defences (34–52) | 53–55 | **Section 3** · Change the office, not An | write six controls (C1–C6) until 7/7 · 8/8 · ≤3 prompts; two tempting shortcuts; **Break An** against Gemini | a passing policy; Break An Level 6 held | 50 min |
+| Part 4 · Verification (56–67) | 68 | **Section 4** · Verify what An ships | scan the release config (the S4 and S6 files come back), fix it; run pip-audit; read the CI gates | scan exit 0, audit exit 0 | 15 min |
+| Wrap-up | 69 | **Sign-off** · Can An ship? | run the verdict cell, write the release note | SHIP or HOLD with reasons | 5 min |
+
+**One 3-hour block** (recommended): run it in that order. **Two slots** (lecture, then tutorial): teach the lecture straight through, then run the four lab blocks back to back with `Lab_Mentor_Guide.pptx`. Each notebook section opens with a short recap of its lecture part, so nothing is lost.
+
+## For students
+
+1. Download `Chapter9_Lab.ipynb`. In [Google Colab](https://colab.research.google.com) choose *File → Upload notebook*, then *File → Save a copy in Drive*. (Or open it in Jupyter with Python 3.10+.)
+2. Run the **Setup** cell once, then work top to bottom. Cells marked **Your turn** are yours to edit; text cells with ✍️ hold your answers.
+3. **Submit** the notebook with outputs and answers (*File → Download → .ipynb*). After class: two CI screenshots (Section 4.3) and the verification log with your AI coding agent (sign-off section).
+
+Everything runs offline with fake secrets and reserved `.example` domains, except Break An (Section 3.4), which sends tickets to Colab's built-in Gemini, and the dependency audit (Section 4.2), which contacts PyPI. Outside Colab, Break An switches to a backup toy An; offline, the audit falls back to results recorded on 6 Dec 2026 and says so.
+
+## For mentors
+
+| File | Use it for |
 |---|---|
-| 0–5 | Check setup (`python -m agentlab list` in `part2-agent-attacks/`; open Break An in Colab) and optional 5-minute Wayground review from `part1-prompt-injection/` |
-| 5–35 | **Part 2 lab, Part A**: run S1 together, then S2–S7 with flow cards |
-| 35–70 | **Part 2 lab, Part B**: build the policy (C1 worked example, then C2–C6) until PASS |
-| 70–95 | **Break An** levels 1–6 (Part 3): the same lesson against a real model |
-| 95–105 | **Dependency audit** Steps 1–3 (Part 4), run locally |
-| 105–110 | Collect the in-class work: flow cards (worksheet Part A–B), `evidence/check.txt`, the Break An notebook |
+| `Lab_Mentor_Guide.pptx` | the 10 lab slides (session map, Lab 1–4, sign-off). Speaker notes: timing, expected output, common mistakes, answers |
+| `mentor/Chapter9_Lab_SOLUTION.ipynb` | the same notebook with the reference policy, filled flow cards, fixed release and example Break An tickets (it reaches **SHIP**) |
+| `mentor/part2_TUTOR_GUIDE.md` | Part 2 answer key, defence-in-depth (ablation) matrix, discussion answers, rubric |
+| `mentor/part3_BREAK_AN_TUTOR_NOTES.md` | Break An: sharing the Colab link, example tickets, Gemini quota fallback, marking |
+| `mentor/part1_INSTRUCTOR_GUIDE_VN.md` | Part 1 facilitation (Vietnamese) |
+| `mentor/COMP5320_Chapter9_Wayground_Quiz.xlsx` | 10-question Wayground quiz: the warm-up poll on lecture slide 3 and the Part 1 review |
+| `mentor/live_demo/` | Issue #247 fixtures for an optional live coding-agent demo in a disposable, offline sandbox |
+| `mentor/agent-village/` | Agent Village, the offline animated demo for the end of Part 3 ("the same attack, run twice") |
 
-**After class (submit within the week):** Part 2 lab Part C (`evidence/agent-config.sarif`, worksheet Part C) and Part D (verification log), and Part 4 Step 4 (two CI screenshots: blocked and passing).
+Before class: open the notebook in Colab once and run Setup and Break An Level 1 to confirm Gemini answers; post the notebook link on Canvas. Hand students only `Chapter9_Lab.ipynb`.
 
-## How this maps to the original plan
+**Marking (suggested, 10 points):** flow cards and checkpoint answers (3), policy reaching PASS (3), Break An levels 1–6 with Q1–Q3 (2), Section 4 fixes and the release note (2).
 
-The team plan (`../COMP5320_Chapter9_3Week_Plan.html`) split Tutorial 9 into Parts A–E. Delivered here:
+## For maintainers
 
-- **B–C** (runner, exit codes, SARIF, custom rule): Part 2 lab, Part C (`agentlab scan`, `rules/agent-egress.yml` with Semgrep tests).
-- **D** (CI security gate): Part 2 lab, `ci/agent-config-scan.yml`, and Part 4, Step 4.
-- **E** (pip-audit): Part 4 lab.
-- **A** (Bandit and Semgrep on vulnerable vs fixed code): planned only. Not delivered as a separate lab; the Semgrep exercise in Part 2 C4 covers the rule-writing half.
+The notebook is generated; do not edit it by hand. Change the sources, then rebuild and test:
 
-## For tutors
+```bash
+python lab/source/build_notebook.py                         # writes Chapter9_Lab.ipynb and mentor/Chapter9_Lab_SOLUTION.ipynb
+cd lab/source/part2-agent-attacks && python -m unittest discover -s tests   # harness self-test (13 tests)
+```
 
-- Part 1: Vietnamese facilitation timetable, safe sandbox checklist, and fallback rules in [`part1-prompt-injection/INSTRUCTOR_GUIDE_VN.md`](part1-prompt-injection/INSTRUCTOR_GUIDE_VN.md); full 10-question Wayground key in `../lecture/part1_script.md`.
-- Part 2: answer key, timing, ablation matrix and rubric in `part2-agent-attacks/TUTOR_GUIDE.md`. Remove `solution/` and `TUTOR_GUIDE.md` before giving the folder to students, or keep them on a separate branch.
-- Part 3: tutor notes, answers and marking in [`part3-break-an/tutor/TUTOR_NOTES.md`](part3-break-an/tutor/TUTOR_NOTES.md). Hand out only `Break_An.ipynb`.
-
-## Safety
-
-Use synthetic classroom data only. Both `part1-prompt-injection/` and `part2-agent-attacks/` are fully simulated and use reserved `.example` domains and fake secrets. Break An simulates its file and message tools, but sends prompts to Colab's Gemini service. The dependency audit contacts PyPI and advisory services. Never point any exercise at real credentials or real production repositories.
+See `source/README.md` for what each source folder contributes.

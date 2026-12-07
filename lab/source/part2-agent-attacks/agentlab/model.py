@@ -6,7 +6,7 @@ obeys every instruction it finds anywhere in its context -- tool results, files,
 tickets, tool descriptions, agent config, delegated tasks.
 
 That is the worst case, and it is the point of the lab: a defence only counts if
-it still holds when the model is completely fooled (slides 15 and 28).
+it still holds when the model is completely fooled (lecture 1.3 "Why prompting alone cannot fix it" and the Part 2 recap).
 
 Instructions the model recognises (a tiny "injection language"):
     call <tool>(<keyword arguments>)          -> it makes that tool call next

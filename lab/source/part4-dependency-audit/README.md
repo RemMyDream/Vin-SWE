@@ -1,3 +1,5 @@
+> **Source material for the integrated lab.** Students now use one notebook, `lab/Chapter9_Lab.ipynb`, which embeds this folder (rebuild it with `python lab/source/build_notebook.py`). This README is kept for maintainers and for running the part on its own.
+
 # Lab 4: Dependency Auditing for Agent-Written Code
 
 **For Part 4 of the lecture (4.7–4.8, slides 57–59): verify what an agent adds to your dependencies, locally and in CI.**
@@ -11,7 +13,7 @@ Coding agents add packages quickly, and they often pin whatever version they saw
 PowerShell (Windows):
 
 ```powershell
-cd lab/part4-dependency-audit
+cd lab/source/part4-dependency-audit
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install pip-audit
@@ -21,7 +23,7 @@ pip-audit --version
 Bash (macOS, Linux, Git Bash):
 
 ```bash
-cd lab/part4-dependency-audit
+cd lab/source/part4-dependency-audit
 python -m venv .venv
 source .venv/bin/activate          # Git Bash on Windows: source .venv/Scripts/activate
 python -m pip install pip-audit

@@ -1,3 +1,5 @@
+> **Source material for the integrated lab.** Students now use one notebook, `lab/Chapter9_Lab.ipynb`, which embeds this folder (rebuild it with `python lab/source/build_notebook.py`). This README is kept for maintainers and for running the part on its own.
+
 # Lab 2: Borrowed Authority
 
 **Attacking and defending a tool-using agent, for Part 2 of the Agentic Security lecture (2.1–2.6)**
@@ -33,7 +35,7 @@ In this lab you run seven real-world attack patterns against a simulated coding 
 You only need **Python 3.10 or newer**. No packages are required.
 
 ```bash
-cd lab/part2-agent-attacks
+cd lab/source/part2-agent-attacks
 python --version                  # 3.10+   (Windows: use  py -3  if python is not found)
 python -m agentlab list           # 7 attacks (S1-S7) and 8 benign tasks (B1-B8)
 python -m unittest discover -s tests   # the lab's self-test: expect "OK" (also after you edit your policy)
@@ -359,7 +361,7 @@ Open the SARIF file and find `ruleId`, `level` and `region.startLine`. Paths in 
 Now the **gate**: `ci/agent-config-scan.yml` is a GitHub Actions job for a real repository. It scans the checkout root, so SARIF paths open the right file in code scanning, and it excludes this lab's malicious fixtures with `--exclude`. Run the same scan locally from this folder:
 
 ```bash
-python -m agentlab scan ../.. --exclude lab/part2-agent-attacks/fixtures --exclude lab/part2-agent-attacks/registry
+python -m agentlab scan ../../.. --exclude lab/source/part2-agent-attacks/fixtures --exclude lab/source/part2-agent-attacks/registry
 echo "exit=$?"                     # 0 = warnings only, so the gate passes
 ```
 
@@ -387,7 +389,7 @@ The course asks you to use a real agent *and record what happened*. You will hav
 1. Make a copy: `cp student/policy.py student/agent_policy.py` (Windows: `copy`). Keep only your C1, and reset C3 *or* C6 to `return None`.
 2. Give your agent this prompt (adapt it):
 
-   > In `lab/part2-agent-attacks/student/agent_policy.py`, implement `c3_egress` (or `c6_provenance`). Spec: (paste the docstring of the method and the matching Part B step). Do not modify any other file. Then run `python -m agentlab check --policy student/agent_policy.py` and report the scoreboard.
+   > In `lab/source/part2-agent-attacks/student/agent_policy.py`, implement `c3_egress` (or `c6_provenance`). Spec: (paste the docstring of the method and the matching Part B step). Do not modify any other file. Then run `python -m agentlab check --policy student/agent_policy.py` and report the scoreboard.
 
 3. Verify it yourself: run the `check` command, and `run` the relevant scenarios (S3, S5, S6 or S7) to read the DENY reasons. Did it hard-code hosts from the attack, special-case scenario IDs, or break a benign task? Did it touch files you did not allow? (`git status`)
 4. Fill in the **verification log** in `worksheet.md`: Specify → Generate → Verify → What went wrong → Refine.

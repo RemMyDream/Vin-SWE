@@ -1,3 +1,5 @@
+> **Source material for the integrated lab.** Students now use one notebook, `lab/Chapter9_Lab.ipynb`, which embeds this folder (rebuild it with `python lab/source/build_notebook.py`). This README is kept for maintainers and for running the part on its own.
+
 # Lab 1: Indirect Prompt Injection and Tool Boundaries
 
 **For Part 1 of the lecture (slides 1-16, Chapter 9.1-9.3): see how untrusted issue text steers a coding agent, then enforce a tool allowlist.**
@@ -20,7 +22,7 @@ An agent reading a public GitHub issue processes untrusted text inside the same 
 ### 1. Run the offline notebook (recommended core exercise)
 
 ```bash
-cd lab/part1-prompt-injection
+cd lab/source/part1-prompt-injection
 jupyter notebook COMP5320_Chapter9_Safe_Attack_Defense_Lab.ipynb
 ```
 

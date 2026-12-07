@@ -35,7 +35,7 @@ class Policy:
 
 
 class AmbientPolicy(Policy):
-    """No controls: the agent may use everything it holds (ambient authority, slide 20)."""
+    """No controls: the agent may use everything it holds (ambient authority, lecture 2.1)."""
 
     name = "ambient"
 
