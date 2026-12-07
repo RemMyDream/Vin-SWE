@@ -5,8 +5,7 @@ Team lecture and lab for COMP5320 Advanced Software Engineering (VinUniversity),
 ```
 .
 ├── lecture/
-│   ├── COMP5320_Agentic_Security.pptx    the session deck: Parts 1-4 + lab slides, 72 slides, speaker notes embedded
-│   └── part1_script.md                   Part 1 presenter script (opening, intro quiz, session map, Foundations 9.1-9.3)
+│   └── COMP5320_Agentic_Security.pptx    the session deck: Parts 1-4 + lab slides, 72 slides, speaker notes embedded
 ├── lab/                                   start at lab/README.md
 │   ├── Chapter9_Lab.ipynb                 the one notebook students use (Sections 1-4 + sign-off)
 │   ├── Lab_Mentor_Guide.pptx              the lab slides for mentors, with timing, answers and fixes in the notes
@@ -32,7 +31,7 @@ Run it as one 3-hour block (lecture ≈ 75 min interleaved with lab ≈ 110 min)
 
 Notes on the deck:
 
-- Speaker notes for every slide are embedded (Presenter View). The Lab slides' notes are written for mentors: timing, expected output, answers, common mistakes. `lecture/part1_script.md` is the full Part 1 pacing guide with the Wayground answer key.
+- Speaker notes for every slide are embedded (Presenter View). The Lab slides' notes are written for mentors: timing, expected output, answers, common mistakes. The Part 1 pacing guide and Vietnamese cues are in the notes of slides 1–17; the Wayground answer key is in the quiz workbook (`lab/mentor/`).
 - Part 3 was authored as an HTML deck. Its slides are high-resolution pictures with the full script in the notes; the original animated HTML deck remains on the `lecture/part3` branch. On slides 41 and 44 the second round of each demo (the defence applied) fades in on click.
 - Slide 65 shows pip-audit results re-run on 6 December 2026. Advisory counts change over time, so re-run before presenting.
 - One roster slot on the cover is still `[Name] — [Student ID]` (Member 3); fill it in before presenting.
@@ -45,7 +44,7 @@ Students need one file: [`lab/Chapter9_Lab.ipynb`](lab/Chapter9_Lab.ipynb) (Goog
 
 The final version incorporates three contributor branches, each kept unchanged:
 
-- `lecture/part1-dai` (tip `25015f2`, by Bui Phuong Dai): Part 1 opening, textbook-path overview, intro quiz with the Wayground workbook, Issue #247 class vote, `lecture/part1_script.md` and the Part 1 lab. Merged in `eb08ff2`.
+- `lecture/part1-dai` (tip `25015f2`, by Bui Phuong Dai): Part 1 opening, textbook-path overview, intro quiz with the Wayground workbook, Issue #247 class vote, the Part 1 presenter script (now in the slide notes) and the Part 1 lab. Merged in `eb08ff2`.
 - `lecture/part3` (tip `2535e10`, by nnZoey): Part 3 HTML slides and script, the Break An Colab lab, the Agent Village demo and the sandbox plan. Merged in `49ca488`.
 - `cuong` (tip `5145ed5`, by Tran Chi Cuong): Part 4 slides and speaker notes, including the pip-audit and CI example. Merged in `49abc1e`.
 

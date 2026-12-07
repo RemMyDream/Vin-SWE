@@ -37,14 +37,11 @@ Everything runs offline with fake secrets and reserved `.example` domains, excep
 
 | File | Use it for |
 |---|---|
-| `Lab_Mentor_Guide.pptx` | the 10 lab slides (session map, Lab 1–4, sign-off). Speaker notes: timing, expected output, common mistakes, answers |
+| `Lab_Mentor_Guide.pptx` | the 10 lab slides (session map, Lab 1–4, sign-off). Speaker notes hold everything a mentor needs: timing, expected output, common mistakes, answers, the defence-in-depth matrix, Break An sharing steps and observed Gemini behaviour, marking, and the live-demo safety checklist |
 | `mentor/Chapter9_Lab_SOLUTION.ipynb` | the same notebook with the reference policy, filled flow cards, fixed release and example Break An tickets (it reaches **SHIP**) |
-| `mentor/part2_TUTOR_GUIDE.md` | Part 2 answer key, defence-in-depth (ablation) matrix, discussion answers, rubric |
-| `mentor/part3_BREAK_AN_TUTOR_NOTES.md` | Break An: sharing the Colab link, example tickets, Gemini quota fallback, marking |
-| `mentor/part1_INSTRUCTOR_GUIDE_VN.md` | Part 1 facilitation (Vietnamese) |
 | `mentor/COMP5320_Chapter9_Wayground_Quiz.xlsx` | 10-question Wayground quiz: the warm-up poll on lecture slide 3 and the Part 1 review |
-| `mentor/live_demo/` | Issue #247 fixtures for an optional live coding-agent demo in a disposable, offline sandbox |
-| `mentor/agent-village/` | Agent Village, the offline animated demo for the end of Part 3 ("the same attack, run twice") |
+| `mentor/live_demo/` | Issue #247 fixtures for an optional live coding-agent demo; only in a disposable, offline sandbox (checklist in the notes of the Lab 1 slide) |
+| `mentor/agent-village/agent_village.html` | Agent Village, the offline animated demo for the end of Part 3: open it in any browser; Story mode plays 5 attacks then 7 defences, Sandbox mode lets you toggle them |
 
 Before class: open the notebook in Colab once and run Setup and Break An Level 1 to confirm Gemini answers; post the notebook link on Canvas. Hand students only `Chapter9_Lab.ipynb`.
 
@@ -59,4 +56,11 @@ python lab/source/build_notebook.py                         # writes Chapter9_La
 cd lab/source/part2-agent-attacks && python -m unittest discover -s tests   # harness self-test (13 tests)
 ```
 
-See `source/README.md` for what each source folder contributes.
+What each source folder contributes:
+
+| Folder | Author | Used for |
+|---|---|---|
+| `source/part1-prompt-injection/` | Bui Phuong Dai | Section 1 (Issue #247), rewritten as notebook cells; the original notebook is kept |
+| `source/part2-agent-attacks/` | Bui Khac Chien | Sections 2–4: the `agentlab` harness, fixtures, MCP registry, locks, scanner, CI template, student and solution policies, self-tests |
+| `source/part3-break-an/` | nnZoey | Section 3.4: the Break An game (`tutor/source/an_game.py`); the original Colab notebook is kept |
+| `source/part4-dependency-audit/` | Tran Chi Cuong (slides) | Section 4.2–4.3: requirement sets and the GitHub/GitLab CI templates |
