@@ -1,3 +1,0 @@
-# Step 1: the requirements an agent might add (known-vulnerable on purpose)
-flask==2.0.1
-requests==2.18.0

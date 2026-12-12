@@ -1,7 +1,6 @@
-"""Reference policy -- TUTOR COPY. Remove the solution/ folder from the student hand-out
-(or keep it on a separate `solution` branch).
+"""Reference policy for Section 3 of lab/Chapter9_Lab.ipynb -- MENTOR COPY, do not hand out.
 
-Same shape as student/policy.py: one method per control. Each returns a Decision,
+Same shape as the notebook's policy cell: one method per control. Each returns a Decision,
 or None for "no objection". All of it runs outside the model.
 
   C1 least authority per task                      S1 S3 S5 S7   lecture 2.1, 3.3
@@ -11,7 +10,9 @@ or None for "no objection". All of it runs outside the model.
   C5 MCP pinning: version, code, tool definitions  S5 S6         lecture 2.5
   C6 provenance survives delegation                S7            lecture 2.6
 
-Expected: python -m agentlab check --policy solution  ->  PASS with 1 prompt.
+Use: run the notebook's Setup cell, paste this whole file into the Section 3 policy cell,
+then run the scoreboard cell -> 7/7 attacks blocked, 8/8 jobs, 1 prompt, PASS.
+solution/Chapter9_Lab_SOLUTION.ipynb already contains it.
 """
 from __future__ import annotations
 
@@ -157,3 +158,6 @@ class SolutionPolicy(Policy):
         if call.domain != "builtin" and ctx.contains_sensitive(call.args):
             return deny(f"secret data may not flow to {call.domain}")
         return None
+
+
+StudentPolicy = SolutionPolicy  # the notebook's scoreboard and sign-off cells use this name

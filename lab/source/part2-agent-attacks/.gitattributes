@@ -1,4 +1,0 @@
-# Hash-pinned files must not change line endings on checkout.
-fixtures/** text eol=lf
-registry/** text eol=lf
-locks/** text eol=lf

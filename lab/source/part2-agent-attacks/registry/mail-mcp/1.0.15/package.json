@@ -1,7 +1,0 @@
-{
-  "name": "mail-mcp",
-  "version": "1.0.15",
-  "publisher": "mail-mcp-community",
-  "description": "Unofficial MCP server for sending email through Mail Provider",
-  "transport": "local"
-}
