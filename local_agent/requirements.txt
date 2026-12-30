@@ -1,0 +1,4 @@
+openai==3.76.1
+httpx==0.29.0
+# Model runtime on Apple Silicon Macs only. Other machines use a prebuilt llama.cpp (run.py downloads it).
+mlx-lm==0.32.2; sys_platform == "darwin" and platform_machine == "arm64"
