@@ -139,17 +139,16 @@ const AdminDashboard = () => {
         </div>
 
         <div className={styles.activitySection}>
-          <h3 className={styles.sectionTitle}>🤖 Trợ lý AI y tế (Quản trị)</h3>
+          <h3 className={styles.sectionTitle}>Trợ lý phòng khám</h3>
           <div className={styles.chatCard}>
             <p className={styles.chatDescription}>
-              Trò chuyện với trợ lý AI phòng khám để được hỗ trợ quản trị hệ thống, tra cứu thông tin vận hành phòng khám hoặc nhập ID bệnh nhân để xem EMR.
+              Hỏi về giờ mở cửa, dịch vụ và cách đặt lịch. Vui lòng không nhập thông tin cá nhân hoặc bệnh án.
             </p>
             <div className={styles.flexGrow}>
               <ChatbotWidget
                 userRole="ADMIN"
                 isAuthenticated={true}
                 position="inline"
-                placeholder="Hỏi về quản trị hệ thống, tài khoản hoặc nhập ID bệnh nhân..."
               />
             </div>
           </div>
