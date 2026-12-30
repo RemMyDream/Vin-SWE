@@ -6,6 +6,8 @@ A full-stack clinic management system with **FastAPI** (backend) and **React + T
 
 ---
 
+For ClinicAssist, see the [F3 requirements](docs/requirements/f3.md), [design and test commands](docs/design/f3.md) and [verification log](docs/ai-log.md). Use synthetic data. Staff chat no longer reads or writes medical records.
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -72,7 +74,7 @@ SECRET_KEY=change_me_to_a_random_secret
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 
-# Google Gemini (required for chatbot) — get a key at
+# Google Gemini (used for ordinary chat replies) — get a key at
 # https://aistudio.google.com/app/apikey  (must start with "AIza...")
 GOOGLE_API_KEY=AIza...your_real_key...
 GEMINI_MODEL=gemini-2.5-flash
@@ -149,7 +151,7 @@ Web app: <http://localhost:3000>
 
 ## Feature Walkthrough by Role
 
-- **Patient** — Book appointments (multi-step), view "My appointments" calendar (cancel / reschedule), prescriptions, medical history (list & timeline view, export/print), AI health assistant.
+- **Patient** — Book appointments (multi-step), view "My appointments" calendar (cancel / reschedule), prescriptions, medical history (list & timeline view, export/print), clinic information assistant.
 - **Doctor** — Personal schedule, patient search, create EMR (vitals, diagnosis, prescriptions), manage & export medical reports.
 - **Clinic Staff** — Schedule appointments for patients, check-in / complete / cancel, billing (local prototype), patient registration & search.
 - **Admin** — User management (create/edit/delete with role), reports & analytics, schedule settings, system logs.
@@ -170,7 +172,7 @@ Open <http://localhost:8000/docs> for interactive docs. Authenticate via **POST 
 | `/appointments/{id}/complete` | POST | Doctor/Staff/Admin |
 | `/medical_reports/` | POST | Doctor |
 | `/prescriptions/` | POST | Doctor |
-| `/chat/public` · `/chat/patient` · `/chat/send` | POST | Public / Patient / Doctor·Staff |
+| `/chat/public` · `/chat/patient` · `/chat/send` | POST | Public / Patient / Doctor, staff or admin |
 
 ---
 
@@ -180,8 +182,8 @@ Open <http://localhost:8000/docs> for interactive docs. Authenticate via **POST 
 - Confirm containers are healthy: `docker compose ps`
 - Ensure `DATABASE_URL` in `.env` matches `docker-compose.yml` (port **5432**, user `clinic_user`)
 
-**`API_KEY_INVALID` / chatbot 500 error**
-- `GOOGLE_API_KEY` is invalid. A valid Gemini key starts with `AIza...` (from <https://aistudio.google.com/app/apikey>) — keys like `AQ.xxx` are **not** Gemini keys.
+**Chat returns 429 or 503**
+- For 429, wait the number of seconds in `Retry-After`. For 503, check Redis connectivity and model availability. The emergency response runs locally. See the [F3 runbook](docs/design/f3.md).
 
 **Login fails with correct credentials**
 - The form sends the `username` field but expects the **email** as the value.

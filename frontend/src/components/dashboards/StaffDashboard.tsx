@@ -230,17 +230,16 @@ const StaffDashboard = () => {
         </div>
 
         <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>🤖 Trợ lý AI y tế</h3>
+          <h3 className={styles.sectionTitle}>Trợ lý phòng khám</h3>
           <div className={styles.chatCard}>
             <p className={styles.chatDescription}>
-              Trò chuyện với trợ lý AI phòng khám để được hỗ trợ thông tin y khoa, quy trình vận hành và tra cứu EMR bệnh nhân.
+              Hỏi về giờ mở cửa, dịch vụ và cách đặt lịch. Vui lòng không nhập thông tin cá nhân hoặc bệnh án.
             </p>
             <div className={styles.flexGrow}>
               <ChatbotWidget
                 userRole="CLINIC_STAFF"
                 isAuthenticated={true}
                 position="inline"
-                placeholder="Hỏi về quy trình phòng khám hoặc nhập ID bệnh nhân..."
               />
             </div>
           </div>

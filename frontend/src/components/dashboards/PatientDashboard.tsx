@@ -191,17 +191,16 @@ const PatientDashboard = () => {
         </div>
 
         <div className={styles.section}>
-          <h3 className={styles.sectionTitle}>🤖 Trợ lý sức khỏe cá nhân</h3>
+          <h3 className={styles.sectionTitle}>Trợ lý phòng khám</h3>
           <div className={styles.chatCard}>
             <p className={styles.chatDescription}>
-              Trò chuyện với trợ lý AI để được hướng dẫn về sức khỏe, hỗ trợ cuộc hẹn và các câu hỏi y tế.
+              Hỏi về giờ mở cửa, dịch vụ và cách đặt lịch. Vui lòng không nhập thông tin cá nhân hoặc bệnh án.
             </p>
             <div className={styles.flexGrow}>
               <ChatbotWidget
                 userRole="PATIENT"
                 isAuthenticated={true}
                 position="inline"
-                placeholder="Hỏi về sức khỏe, triệu chứng hoặc cuộc hẹn của bạn..."
               />
             </div>
           </div>

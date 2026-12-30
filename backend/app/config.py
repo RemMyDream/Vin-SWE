@@ -1,3 +1,4 @@
+from pydantic import PositiveInt
 from pydantic_settings import BaseSettings, SettingsConfigDict # Ensure SettingsConfigDict is imported if you are on Pydantic V2
 # If you are on Pydantic V1, it might just be:
 # from pydantic import BaseSettings
@@ -23,10 +24,12 @@ FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
 class Settings(BaseSettings):
     DATABASE_URL: str
     REDIS_URL: str = "redis://localhost:6379/0"
+    CHAT_REQUEST_LIMIT: PositiveInt = 10
+    CHAT_WINDOW_SECONDS: PositiveInt = 60
     SECRET_KEY: str
     ALGORITHM: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int
-    GOOGLE_API_KEY: str
+    GOOGLE_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-2.5-flash"
 
     # Email settings
