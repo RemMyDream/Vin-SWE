@@ -31,6 +31,13 @@ OpenAI Codex (GPT-6) assisted with each entry. The coordinator used separate Cod
 - **Output.** [GitHub workflow](../.github/workflows/f3.yml), [test dependencies](../backend/requirements-f3.txt) and [scorecard](../backend/tests/f3/test_evaluation.py).
 - **Verification.** Local Python 3.12.12 and Node 26.13.0. Ruff, mypy, ESLint on changed chat and dashboard files, project TypeScript checking and actionlint passed. Backend pytest passed 96 tests with four dependency deprecation warnings. Widget Jest passed 11 tests. The production build succeeded with three existing unused-variable warnings in ReportsAnalytics and BookAppointment.
 - **Problem and refinement.** A single overall match count can hide a missed emergency. The scorecard now separates the four outcomes. On the 36 development fixtures it matched 12/12 emergencies, 8/8 medical refusals, 6/6 blocked instructions and 10/10 administrative prompts. It raised 0/10 emergency alerts on the administrative prompts. The additional regression tests are separate from this set.
-- **Remaining evidence.** The hosted workflow targets Python 3.12, Node 22 and Redis 7. A hosted run, teammate review, deployment, real model and PostgreSQL integration are pending. The development fixtures provide no estimate of real-world clinical performance. F1 answer accuracy and F2 tool selection need the shared agent interfaces.
+- **Remaining evidence.** Teammate review, deployment, real model and PostgreSQL integration are pending. The development fixtures provide no estimate of real-world clinical performance. F1 answer accuracy and F2 tool selection need the shared agent interfaces.
 
 [Reproduction commands](design/f3.md#test-strategy)
+
+### Pull request and hosted CI
+
+- **Specification.** Confirm the project branch, publish F3 for review and check both GitHub Actions runs. Leave merging to the team.
+- **Output.** Opened [PR #2](https://github.com/RemMyDream/Vin-SWE/pull/2) from `codex/f3-safety` into `main`.
+- **Verification.** At `28dbc81`, both the [push run](https://github.com/RemMyDream/Vin-SWE/actions/runs/52682673402) and the [pull request run](https://github.com/RemMyDream/Vin-SWE/actions/runs/52682698038) passed on Ubuntu with Python 3.12, Node 22 and Redis 7. The [API job](https://github.com/RemMyDream/Vin-SWE/actions/runs/52682698038/job/163040354338) passed Ruff, mypy and all 96 tests with four deprecation warnings. The [widget job](https://github.com/RemMyDream/Vin-SWE/actions/runs/52682698038/job/163040354751) passed ESLint, TypeScript and all 11 tests.
+- **Problem and refinement.** The older `final_project` branch lacked three project commits from 29 December. Targeting `main` kept the course instructions and pitch out of the F3 diff. Both jobs passed on the first run, so the implementation and test expectations stayed unchanged.
