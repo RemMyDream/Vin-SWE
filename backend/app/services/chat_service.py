@@ -39,3 +39,7 @@ class ChatService:
                 "parts": [msg.chat_message],
             })
         return history
+
+    @staticmethod
+    def save_exchange(db: Session, user_id: int, message: str, reply: str) -> None:
+        ChatRepository.save_exchange(db, user_id, message, reply)

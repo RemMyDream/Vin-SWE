@@ -17,7 +17,7 @@ class ChatRepository:
         return (
             db.query(ChatMessage)
             .filter(ChatMessage.user_id == user_id)
-            .order_by(ChatMessage.time_stamp.desc())
+            .order_by(ChatMessage.time_stamp.desc(), ChatMessage.chat_id.desc())
             .offset(skip)
             .limit(limit)
             .all()
@@ -30,7 +30,7 @@ class ChatRepository:
         rows = (
             db.query(ChatMessage)
             .filter(ChatMessage.user_id == user_id)
-            .order_by(ChatMessage.time_stamp.desc())
+            .order_by(ChatMessage.time_stamp.desc(), ChatMessage.chat_id.desc())
             .limit(limit)
             .all()
         )
@@ -57,3 +57,11 @@ class ChatRepository:
         db.commit()
         db.refresh(db_message)
         return db_message
+
+    @staticmethod
+    def save_exchange(db: Session, user_id: int, message: str, reply: str) -> None:
+        db.add_all([
+            ChatMessage(user_id=user_id, role="user", chat_message=message),
+            ChatMessage(user_id=user_id, role="model", chat_message=reply),
+        ])
+        db.commit()
